@@ -62,19 +62,21 @@ HEADERS = {"User-Agent": "ThreatIntelDigest/1.0 (+https://github.com; personal r
 FEED_TIMEOUT = 20
 LOOKBACK_HOURS = int(os.getenv("LOOKBACK_HOURS", "24"))
 MAX_CANDIDATES = int(os.getenv("MAX_CANDIDATES", "70"))
-MAX_INCIDENTS = int(os.getenv("MAX_INCIDENTS", "8"))
+MAX_INCIDENTS = int(os.getenv("MAX_INCIDENTS", "5"))
 REQUEST_PAUSE = float(os.getenv("REQUEST_PAUSE", "6"))  # seconds between Gemini calls (free-tier RPM)
 MAX_RETRIES = 2  # attempts per model before moving to the fallback model
 BUILD_BUDGET_SECONDS = int(os.getenv("BUILD_BUDGET_SECONDS", "1500"))
-REQUEST_TIMEOUT_MS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "150")) * 1000
+REQUEST_TIMEOUT_MS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "290")) * 1000
 ALLOW_INTERACTIONS = os.getenv("GEMINI_USE_INTERACTIONS", "true").lower() == "true"
-HARD_CALL_TIMEOUT = int(os.getenv("GEMINI_HARD_TIMEOUT_SECONDS", "200"))  # abandons a call the SDK is silently retrying
+HARD_CALL_TIMEOUT = int(os.getenv("GEMINI_HARD_TIMEOUT_SECONDS", "300"))  # abandons a call the SDK is silently retrying
 ARTICLE_CHARS = 4500
 
 PRIMARY_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.8-flash")
+# extra last-resort models (comma separated); Flash-Lite variants usually have the most spare capacity
+EXTRA_MODELS = [m.strip() for m in os.getenv("GEMINI_EXTRA_MODELS", "gemini-3.6-flash,gemini-3.1-flash-lite").split(",") if m.strip()]
 THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
-MAX_OUTPUT_TOKENS = int(os.getenv("GEMINI_MAX_OUTPUT_TOKENS", "32768"))
+MAX_OUTPUT_TOKENS = int(os.getenv("GEMINI_MAX_OUTPUT_TOKENS", "16384"))
 
 log = logging.getLogger("threat-digest")
 
@@ -123,12 +125,12 @@ class IncidentAnalysis(BaseModel):
         "defensive takeaway as '- ' bullets."
     )
     mermaid_flowchart: str = Field(
-        description="Valid Mermaid 'flowchart TD' of the kill chain, 5-9 nodes. EVERY node label must be in "
+        description="Valid Mermaid 'flowchart TD' of the kill chain, 5-7 nodes. EVERY node label must be in "
         'double quotes, e.g. A["Initial Access: Phishing"]. No quotes, brackets or parentheses inside labels.'
     )
     svg_illustration: str = Field(
         description='Self-contained inline <svg viewBox="0 0 600 220"> memory-anchor diagram of the attack '
-        "mechanism. Dark-friendly colours, <text> labels, no scripts, no external links or images, under 4 KB."
+        "mechanism. Dark-friendly colours, <text> labels, no scripts, no external links or images, under 2.5 KB."
     )
 
 
@@ -445,10 +447,11 @@ def analyse(gemini: Gemini, group: TriageGroup, candidates: list[Article]) -> In
         )
     prompt = (
         f"Incident: {group.incident_title}\nVerification note: {group.reason}\n\n"
-        "Write the full breakdown following the response schema. Requirements:\n"
+        "Write the full breakdown following the response schema. Be concise: each of what_happened, how_it_happened "
+        "and why_it_happened should be 80-160 words. Requirements:\n"
         "- headline: clear and punchy.\n"
         "- how_it_happened: include CVE IDs and MITRE ATT&CK technique IDs only when supported by the sources.\n"
-        "- mermaid_flowchart: 'flowchart TD', 5-9 nodes mapping the kill chain in order. Quote EVERY node label, "
+        "- mermaid_flowchart: 'flowchart TD', 5-7 nodes mapping the kill chain in order. Quote EVERY node label, "
         'e.g. A["Initial Access: Phishing"]. Use only letters, digits, spaces, colons and hyphens inside labels.\n'
         '- svg_illustration: a clean <svg viewBox="0 0 600 220"> with a dark background rect (#121826), 3-5 '
         "labelled shapes and arrows depicting the attack mechanism as a visual memory anchor. Use fill colours "
@@ -558,7 +561,7 @@ def build() -> int:
         return 0
 
     deadline = time.time() + BUILD_BUDGET_SECONDS
-    gemini = Gemini(api_key, [PRIMARY_MODEL, FALLBACK_MODEL], deadline)
+    gemini = Gemini(api_key, [PRIMARY_MODEL, FALLBACK_MODEL, *EXTRA_MODELS], deadline)
     groups = triage(gemini, fresh)
     log.info("%d verified incident group(s)", len(groups))
 
