@@ -63,12 +63,14 @@ LOOKBACK_HOURS = int(os.getenv("LOOKBACK_HOURS", "24"))
 MAX_CANDIDATES = int(os.getenv("MAX_CANDIDATES", "70"))
 MAX_INCIDENTS = int(os.getenv("MAX_INCIDENTS", "8"))
 REQUEST_PAUSE = float(os.getenv("REQUEST_PAUSE", "6"))  # seconds between Gemini calls (free-tier RPM)
-MAX_RETRIES = 4
+MAX_RETRIES = 2  # attempts per model before moving to the fallback model
+BUILD_BUDGET_SECONDS = int(os.getenv("BUILD_BUDGET_SECONDS", "1500"))
+REQUEST_TIMEOUT_MS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "240")) * 1000
 ARTICLE_CHARS = 4500
 
 PRIMARY_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-4-hydrogen")
-THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "high")
+THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
 MAX_OUTPUT_TOKENS = int(os.getenv("GEMINI_MAX_OUTPUT_TOKENS", "32768"))
 
 log = logging.getLogger("threat-digest")
@@ -268,9 +270,26 @@ def collect_articles() -> tuple[list[Article], int, int]:
 
 
 # --------------------------------------------------------------------------- Gemini
+def http_status(exc: Exception) -> int | None:
+    """Extract an HTTP status from any SDK exception (old and Interactions APIs differ)."""
+    for attr in ("code", "status_code"):
+        value = getattr(exc, attr, None)
+        if isinstance(value, int):
+            return value
+    value = getattr(getattr(exc, "response", None), "status_code", None)
+    if isinstance(value, int):
+        return value
+    match = re.search(r"(?:Error code:|HTTP)\s*(\d{3})", str(exc))
+    return int(match.group(1)) if match else None
+
+
 class Gemini:
-    def __init__(self, api_key: str, models: list[str]) -> None:
-        self.client = genai.Client(api_key=api_key)
+    def __init__(self, api_key: str, models: list[str], deadline: float | None = None) -> None:
+        try:
+            self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS))
+        except TypeError:
+            self.client = genai.Client(api_key=api_key)
+        self.deadline = deadline
         self.models = [m for i, m in enumerate(models) if m and m not in models[:i]]
         self.use_interactions = hasattr(self.client, "interactions")
 
@@ -312,25 +331,28 @@ class Gemini:
         last_error: Exception | None = None
         for model in self.models:
             for attempt in range(1, MAX_RETRIES + 1):
+                if self.deadline and time.time() > self.deadline:
+                    raise RuntimeError("Build time budget exhausted")
                 try:
                     text = self._call(model, prompt, schema, system)
                     if not text:
                         raise ValueError("empty response")
                     return schema.model_validate_json(text)
-                except genai_errors.APIError as exc:
-                    last_error = exc
-                    code = getattr(exc, "code", None)
-                    if code in (400, 401, 403, 404):
-                        log.warning("Model '%s' unavailable (HTTP %s): %s", model, code, exc)
-                        break  # try next model
-                    wait = min(75, 10 * 2 ** (attempt - 1))
-                    log.warning("Gemini '%s' error %s (attempt %d/%d); retrying in %ds", model, code, attempt, MAX_RETRIES, wait)
-                    time.sleep(wait)
                 except (ValidationError, ValueError) as exc:
                     last_error = exc
                     log.warning("Gemini '%s' returned invalid output (attempt %d/%d): %s", model, attempt, MAX_RETRIES, exc)
                     time.sleep(3)
-            log.warning("Giving up on model '%s'", model)
+                except (TypeError, AttributeError, KeyError):
+                    raise  # programming error, not an API problem
+                except Exception as exc:  # noqa: BLE001 - SDK error classes differ per API
+                    last_error = exc
+                    code = http_status(exc)
+                    if code in (400, 401, 403, 404):
+                        log.warning("Model '%s' unavailable (HTTP %s): %s", model, code, exc)
+                        break  # try next model
+                    log.warning("Gemini '%s' error %s (attempt %d/%d): %s", model, code, attempt, MAX_RETRIES, str(exc)[:200])
+                    time.sleep(10 * attempt)
+            log.warning("Giving up on model '%s', trying next", model)
         raise RuntimeError(f"All Gemini models failed: {last_error}")
 
 
@@ -510,7 +532,8 @@ def build() -> int:
             write_site(store, [])
         return 0
 
-    gemini = Gemini(api_key, [PRIMARY_MODEL, FALLBACK_MODEL])
+    deadline = time.time() + BUILD_BUDGET_SECONDS
+    gemini = Gemini(api_key, [PRIMARY_MODEL, FALLBACK_MODEL], deadline)
     groups = triage(gemini, fresh)
     log.info("%d verified incident group(s)", len(groups))
 
@@ -523,6 +546,9 @@ def build() -> int:
     taken_files = {r["filename"] for r in store}
     new_records: list[dict] = []
     for group in groups:
+        if time.time() > deadline:
+            log.warning("Time budget reached; skipping remaining incidents so progress is saved")
+            break
         time.sleep(REQUEST_PAUSE)
         try:
             analysis = analyse(gemini, group, fresh)
