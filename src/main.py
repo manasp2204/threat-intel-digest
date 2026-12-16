@@ -16,6 +16,7 @@ import os
 import re
 import smtplib
 import sys
+import threading
 import time
 import unicodedata
 from dataclasses import dataclass
@@ -65,11 +66,12 @@ MAX_INCIDENTS = int(os.getenv("MAX_INCIDENTS", "8"))
 REQUEST_PAUSE = float(os.getenv("REQUEST_PAUSE", "6"))  # seconds between Gemini calls (free-tier RPM)
 MAX_RETRIES = 2  # attempts per model before moving to the fallback model
 BUILD_BUDGET_SECONDS = int(os.getenv("BUILD_BUDGET_SECONDS", "1500"))
-REQUEST_TIMEOUT_MS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "240")) * 1000
+REQUEST_TIMEOUT_MS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "150")) * 1000
+HARD_CALL_TIMEOUT = int(os.getenv("GEMINI_HARD_TIMEOUT_SECONDS", "200"))  # abandons a call the SDK is silently retrying
 ARTICLE_CHARS = 4500
 
-PRIMARY_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-4-hydrogen")
+PRIMARY_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
+FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.8-flash")
 THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
 MAX_OUTPUT_TOKENS = int(os.getenv("GEMINI_MAX_OUTPUT_TOKENS", "32768"))
 
@@ -211,10 +213,12 @@ def fetch_feed(name: str, url: str, cutoff: datetime) -> list[Article] | None:
         stamp = entry.get("published_parsed") or entry.get("updated_parsed")
         if not (link and title and stamp):
             continue
+        if "/ics-advisories/" in link or "/ics-medical-advisories/" in link:
+            continue  # patch-notice advisories, not attacks; KEV covers exploited CVEs
         published = datetime(*stamp[:6], tzinfo=timezone.utc)
         if published < cutoff:
             continue
-        summary = strip_html(entry.get("summary", ""))[:800]
+        summary = strip_html(entry.get("summary", ""))[:400]
         items.append(Article(name, title, link, published, summary))
     log.info("Feed '%s': %d article(s) in window", name, len(items))
     return items
@@ -327,6 +331,25 @@ class Gemini:
         )
         return resp.text
 
+    def _call_timed(self, model: str, prompt: str, schema: type[BaseModel], system: str) -> str:
+        """Run _call in a daemon thread so one hung request can never block the whole job."""
+        box: dict = {}
+
+        def run() -> None:
+            try:
+                box["text"] = self._call(model, prompt, schema, system)
+            except BaseException as exc:  # noqa: BLE001
+                box["error"] = exc
+
+        worker = threading.Thread(target=run, daemon=True)
+        worker.start()
+        worker.join(HARD_CALL_TIMEOUT)
+        if worker.is_alive():
+            raise TimeoutError(f"no response from '{model}' within {HARD_CALL_TIMEOUT}s")
+        if "error" in box:
+            raise box["error"]
+        return box["text"]
+
     def generate(self, prompt: str, schema: type[BaseModel], system: str) -> BaseModel:
         last_error: Exception | None = None
         for model in self.models:
@@ -334,7 +357,7 @@ class Gemini:
                 if self.deadline and time.time() > self.deadline:
                     raise RuntimeError("Build time budget exhausted")
                 try:
-                    text = self._call(model, prompt, schema, system)
+                    text = self._call_timed(model, prompt, schema, system)
                     if not text:
                         raise ValueError("empty response")
                     return schema.model_validate_json(text)
@@ -351,7 +374,7 @@ class Gemini:
                         log.warning("Model '%s' unavailable (HTTP %s): %s", model, code, exc)
                         break  # try next model
                     log.warning("Gemini '%s' error %s (attempt %d/%d): %s", model, code, attempt, MAX_RETRIES, str(exc)[:200])
-                    time.sleep(10 * attempt)
+                    time.sleep(60 if code == 429 else 10 * attempt)
             log.warning("Giving up on model '%s', trying next", model)
         raise RuntimeError(f"All Gemini models failed: {last_error}")
 
