@@ -67,6 +67,7 @@ REQUEST_PAUSE = float(os.getenv("REQUEST_PAUSE", "6"))  # seconds between Gemini
 MAX_RETRIES = 2  # attempts per model before moving to the fallback model
 BUILD_BUDGET_SECONDS = int(os.getenv("BUILD_BUDGET_SECONDS", "1500"))
 REQUEST_TIMEOUT_MS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "150")) * 1000
+ALLOW_INTERACTIONS = os.getenv("GEMINI_USE_INTERACTIONS", "true").lower() == "true"
 HARD_CALL_TIMEOUT = int(os.getenv("GEMINI_HARD_TIMEOUT_SECONDS", "200"))  # abandons a call the SDK is silently retrying
 ARTICLE_CHARS = 4500
 
@@ -297,9 +298,9 @@ class Gemini:
         self.models = [m for i, m in enumerate(models) if m and m not in models[:i]]
         self.use_interactions = hasattr(self.client, "interactions")
 
-    def _call(self, model: str, prompt: str, schema: type[BaseModel], system: str) -> str:
+    def _call(self, model: str, prompt: str, schema: type[BaseModel], system: str, interactions: bool = True) -> str:
         """Interactions API (as shown in AI Studio's 'Get code'), with generate_content as fallback."""
-        if self.use_interactions:
+        if self.use_interactions and interactions:
             try:
                 interaction = self.client.interactions.create(
                     model=model,
@@ -331,13 +332,13 @@ class Gemini:
         )
         return resp.text
 
-    def _call_timed(self, model: str, prompt: str, schema: type[BaseModel], system: str) -> str:
+    def _call_timed(self, model: str, prompt: str, schema: type[BaseModel], system: str, interactions: bool = True) -> str:
         """Run _call in a daemon thread so one hung request can never block the whole job."""
         box: dict = {}
 
         def run() -> None:
             try:
-                box["text"] = self._call(model, prompt, schema, system)
+                box["text"] = self._call(model, prompt, schema, system, interactions)
             except BaseException as exc:  # noqa: BLE001
                 box["error"] = exc
 
@@ -357,7 +358,8 @@ class Gemini:
                 if self.deadline and time.time() > self.deadline:
                     raise RuntimeError("Build time budget exhausted")
                 try:
-                    text = self._call_timed(model, prompt, schema, system)
+                    # attempt 1 uses the Interactions API; later attempts use the standard endpoint (separate capacity)
+                    text = self._call_timed(model, prompt, schema, system, interactions=(attempt == 1 and ALLOW_INTERACTIONS))
                     if not text:
                         raise ValueError("empty response")
                     return schema.model_validate_json(text)
