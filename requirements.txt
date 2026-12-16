@@ -1,0 +1,5 @@
+google-genai>=1.55,<3
+pydantic~=2.7
+feedparser~=6.0.11
+requests~=2.32
+tzdata>=2024.1
