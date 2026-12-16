@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rusty Boots Deploys Flawed RandReaper UEFI Wiper Against Israeli Firm | Threat Intel Digest</title>
+<meta name="description" content="Iran-aligned group Rusty Boots targeted an Israeli defense-linked firm with RandReaper, a Rust-based UEFI wiper posing as Windows CHKDSK.">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--border:#232d45;--text:#e5e9f2;--muted:#93a0ba;--accent:#5eead4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.site-header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b0f17}
+.badge.Critical{background:#ef4444}
+.badge.High{background:#f97316}
+.badge.Medium{background:#eab308}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--border);color:var(--muted);background:var(--panel2)}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center}
+
+.back{display:inline-block;margin-bottom:16px;font-size:14px}
+h1.title{font-size:1.9rem;line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lede{font-size:1.1rem;color:var(--muted);margin:6px 0 20px}
+.figure{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:10px;margin:18px 0}
+.figure svg{display:block;width:100%;height:auto}
+section.block{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 20px 14px;margin:16px 0}
+section.block h2{font-size:1.15rem;margin:14px 0 6px}
+section.block p{margin:.5em 0}
+section.block ul{margin:.5em 0;padding-left:22px}
+.diagram{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0;overflow-x:auto}
+.diagram h2{font-size:1.15rem;margin:0 0 10px}
+pre.mermaid{margin:0;text-align:center;background:transparent;color:var(--text)}
+pre.mermaid-failed{text-align:left;white-space:pre-wrap;font-size:13px;color:var(--muted)}
+.sources li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Back to archive</a>
+  <div class="meta">
+    <span class="badge High">High</span>
+    <span class="tag">Malware Campaign</span>
+    <span class="muted">2026-12-17</span>
+  </div>
+  <h1 class="title">Rusty Boots Deploys Flawed RandReaper UEFI Wiper Against Israeli Firm</h1>
+  <p class="lede">Iran-aligned group Rusty Boots targeted an Israeli defense-linked firm with RandReaper, a Rust-based UEFI wiper posing as Windows CHKDSK.</p>
+
+  <div class="figure" role="img" aria-label="Visual memory anchor"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="220" fill="#121826"/><rect x="30" y="70" width="120" height="80" rx="8" fill="#182033" stroke="#5eead4" stroke-width="2"/><text x="90" y="105" fill="#e5e9f2" font-family="sans-serif" font-size="12" text-anchor="middle">Rust Installer</text><text x="90" y="125" fill="#5eead4" font-family="sans-serif" font-size="10" text-anchor="middle">Firmware Check</text><path d="M 150 110 L 200 110" stroke="#5eead4" stroke-width="2"/><rect x="205" y="70" width="130" height="80" rx="8" fill="#182033" stroke="#f97316" stroke-width="2"/><text x="270" y="105" fill="#e5e9f2" font-family="sans-serif" font-size="12" text-anchor="middle">UEFI Bootloader</text><text x="270" y="125" fill="#f97316" font-family="sans-serif" font-size="10" text-anchor="middle">Fake CHKDSK Mask</text><path d="M 335 110 L 385 110" stroke="#f97316" stroke-width="2"/><rect x="390" y="70" width="130" height="80" rx="8" fill="#182033" stroke="#ef4444" stroke-width="2"/><text x="455" y="105" fill="#e5e9f2" font-family="sans-serif" font-size="12" text-anchor="middle">RDRAND Wiper</text><text x="455" y="125" fill="#ef4444" font-family="sans-serif" font-size="10" text-anchor="middle">Disk Overwrite</text></svg></div>
+
+  <section class="block"><h2>&#128269; What happened</h2><p>In late March 2026, an Iran-aligned threat group tracked as Rusty Boots targeted an Israeli construction and device manufacturing firm with military ties. The threat actors attempted to deploy RandReaper, a novel Rust-based data wiper designed to render compromised endpoints inoperable. The operation was likely driven by ideological motives alongside intent to cause severe operational disruption. Although the attackers gained access and pushed installer binaries across multiple hosts, implementation blunders severely limited the campaign&#x27;s destructive impact. Regardless of wiper execution success, the malware altered victims&#x27; desktop wallpapers to display hostile Hebrew messages. ESET researchers observed that the botched deployment highlights how pre-OS boot stage targeting does not always require high sophistication.</p></section>
+  <section class="block"><h2>&#9881;&#65039; How it happened</h2><p>The attack chain relies on a Rust installer named Outlook_Installer.exe and the RandReaper payload:<br>- Threat actors compromised network hosts through unknown initial access channels.<br>- The installer evaluated system firmware to select between legacy BIOS or UEFI attack routines.<br>- On legacy BIOS systems, it attempted to overwrite PhysicalDrive0 with zeros and replace the MBR with custom code.<br>- On UEFI systems, it targeted the EFI System Partition to replace legitimate bootloaders with uefi_eraser.efi.<br>- The wiper used the CPU&#x27;s RDRAND instruction to overwrite fixed and removable drives while displaying a fake CHKDSK screen.<br>- Coding errors in file handle management caused the installer to fail locating the EFI partition, forcing manual deployment attempts that were blocked because the binary was unsigned and lacked Secure Boot bypasses.</p></section>
+
+  <div class="diagram">
+    <h2>&#129504; Attack chain</h2>
+    <pre class="mermaid">flowchart TD
+    A[&quot;Initial Access Network Entry&quot;] --&gt; B[&quot;Execute Installer Outlook Installer&quot;]
+    B --&gt; C[&quot;Detect Firmware Type&quot;]
+    C --&gt; D[&quot;Target EFI Partition&quot;]
+    D --&gt; E[&quot;Display Fake CHKDSK Screen&quot;]
+    E --&gt; F[&quot;Overwrite Drives via RDRAND&quot;]</pre>
+  </div>
+
+  <section class="block"><h2>&#10067; Why it happened</h2><p>The root causes and defensive takeaways from the campaign include:<br>- Unsigned binaries and faulty installer logic prevented automated UEFI payload execution across target environments.<br>- Threat actors failed to include a Secure Boot bypass, causing default hardware security settings to block execution.<br>- Implement strict UEFI Secure Boot policies to prevent unauthorized bootloaders and unsigned firmware binaries from running.<br>- Keep system firmware updated and retire obsolete legacy BIOS systems that lack modern hardware boot verification.<br>- Monitor the EFI System Partition and master boot record for unexpected modifications or file drops.</p></section>
+
+  <section class="block sources">
+    <h2>&#128279; Verified sources</h2>
+    <p class="muted"><strong>Cross-source verification:</strong> Corroborated across Dark Reading, BleepingComputer, and The Hacker News citing ESET research.</p>
+    <ul><li><a href="https://www.darkreading.com/cyberattacks-data-breaches/randreaper-uefi-wiper-targets-israeli-security-ecosystem" target="_blank" rel="noopener noreferrer">RandReaper UEFI Wiper Targets Israeli Security Ecosystem</a> <span class="muted">&mdash; Dark Reading</span></li><li><a href="https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/" target="_blank" rel="noopener noreferrer">RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives</a> <span class="muted">&mdash; BleepingComputer</span></li><li><a href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" target="_blank" rel="noopener noreferrer">New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data</a> <span class="muted">&mdash; The Hacker News</span></li></ul>
+  </section>
+  <footer>AI-generated analysis. Verify details against the original sources above.</footer>
+</div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict',suppressErrorRendering:true,flowchart:{htmlLabels:true,curve:'basis'}});
+const el=document.querySelector('pre.mermaid');
+if(el){
+  const code=el.textContent;
+  try{ await mermaid.run({nodes:[el]}); }
+  catch(e){
+    console.error('Mermaid render failed',e);
+    el.removeAttribute('data-processed');
+    el.className='mermaid-failed';
+    el.textContent=code;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threat Intel Digest</title>
+<meta name="description" content="Daily verified cyberattack breakdowns with attack-chain diagrams.">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--border:#232d45;--text:#e5e9f2;--muted:#93a0ba;--accent:#5eead4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.site-header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b0f17}
+.badge.Critical{background:#ef4444}
+.badge.High{background:#f97316}
+.badge.Medium{background:#eab308}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--border);color:var(--muted);background:var(--panel2)}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.controls input,.controls select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit}
+.controls input{flex:1 1 220px}
+.count{margin:0 0 20px;font-size:14px}
+.day h2{font-size:1rem;color:var(--muted);margin:28px 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.card{display:block;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:12px;color:var(--text);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px);text-decoration:none}
+.card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.card h3{margin:0 0 4px;font-size:1.1rem;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.empty{text-align:center;padding:40px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="site-header">
+    <h1>&#128737;&#65039; Threat Intel Digest</h1>
+    <span class="muted">Updated 2026-12-17 05:26 IST</span>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search incidents..." aria-label="Search incidents">
+    <select id="cat" aria-label="Filter by category"><option value="">All categories</option><option value="Malware Campaign">Malware Campaign</option></select>
+    <select id="sev" aria-label="Filter by severity"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option></select>
+  </div>
+  <p class="count muted" id="count"></p>
+  <section class="day"><h2>2026-12-17</h2><a class="card" href="articles/2026-12-17-rusty-boots-deploys-flawed-randreaper-uefi-wiper-against-isr.html" data-cat="Malware Campaign" data-sev="High" data-q="rusty boots deploys flawed randreaper uefi wiper against israeli firm iran-aligned group rusty boots targeted an israeli defense-linked firm with randreaper, a rust-based uefi wiper posing as windows chkdsk. malware campaign high"><div class="meta"><span class="badge High">High</span><span class="tag">Malware Campaign</span></div><h3>Rusty Boots Deploys Flawed RandReaper UEFI Wiper Against Israeli Firm</h3><p>Iran-aligned group Rusty Boots targeted an Israeli defense-linked firm with RandReaper, a Rust-based UEFI wiper posing as Windows CHKDSK.</p></a></section>
+  <p class="muted empty" id="empty" hidden>No incidents match your filters.</p>
+  <footer>AI-generated analysis from cross-checked public sources. Always verify against the linked originals.</footer>
+</div>
+<script>
+const q=document.getElementById('q'),cat=document.getElementById('cat'),sev=document.getElementById('sev');
+const cards=[...document.querySelectorAll('.card')];
+function apply(){
+  const term=q.value.trim().toLowerCase();let shown=0;
+  cards.forEach(c=>{
+    const ok=(!term||c.dataset.q.includes(term))&&(!cat.value||c.dataset.cat===cat.value)&&(!sev.value||c.dataset.sev===sev.value);
+    c.hidden=!ok;if(ok)shown++;
+  });
+  document.querySelectorAll('section.day').forEach(s=>{s.hidden=!s.querySelector('.card:not([hidden])')});
+  document.getElementById('empty').hidden=shown>0;
+  document.getElementById('count').textContent=shown+' incident'+(shown===1?'':'s');
+}
+[q,cat,sev].forEach(el=>el.addEventListener('input',apply));
+apply();
+</script>
+</body>
+</html>
