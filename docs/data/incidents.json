@@ -30,5 +30,37 @@
       }
     ],
     "created_at": "2026-12-16T23:45:22+00:00"
+  },
+  {
+    "date": "2026-12-18",
+    "filename": "2026-12-18-barracuda-esg-flaw-cve-2026-151754-under-active-exploitation.html",
+    "headline": "Barracuda ESG Flaw CVE-2026-151754 Under Active Exploitation to Hijack Gateways",
+    "severity": "Critical",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "Attackers exploit an unauthenticated OS command injection flaw in Barracuda Email Security Gateways to gain root access, establish persistence, and wipe logs.",
+    "what_happened": "Threat actors actively targeted Barracuda Email Security Gateway (ESG) appliances, exploiting a critical vulnerability across multiple firmware versions. The intrusions affected a limited number of ESG devices used for enterprise email filtering. Once inside, attackers successfully obtained root access, installed persistent malicious files, created unauthorized scheduled tasks, and erased log entries to conceal their actions. Barracuda pushed automatic security updates via patch BNSF-40690 and urged an upgrade to firmware version 9.4.0.033. CISA subsequently added the vulnerability to its Known Exploited Vulnerabilities catalog under BOD 26-04, requiring federal agencies to triage and remediate affected devices.",
+    "how_it_happened": "Attackers exploited CVE-2026-151754, a critical OS command injection vulnerability carrying a CVSS score of 9.2.\n\n- Initial Access: Threat actors targeted internet-facing ESG web interfaces without requiring prior authentication (T1190).\n- Exploitation: Attackers submitted crafted input into a vulnerable web component responsible for handling the appliance's mail logs.\n- Execution: When processing the crafted log entry, the unauthenticated component executed embedded operating system commands under the web service's privileges (T1059).\n- Privilege Escalation: Attackers leveraged existing system privileges to escalate execution to root level (T1068).\n- Persistence: Threat actors established persistence by dropping malicious files and configuring unauthorized scheduled tasks (T1053).\n- Defense Evasion: Attackers actively purged appliance log records to eliminate forensic artifacts and evade detection (T1070.001).",
+    "why_it_happened": "The incident stemmed from insufficient input validation in an unauthenticated web component handling internal mail logs on Barracuda ESG appliances. This flaw allowed arbitrary command syntax to pass directly into the underlying operating system. Furthermore, exposing administrative web interfaces directly to the public internet provided an accessible attack vector for remote threat actors.\n\n- Immediately install patch BNSF-40690 or upgrade firmware to version 9.4.0.033.\n- Restrict web management interface access strictly to trusted internal networks and management subnets.\n- Inspect ESG appliances for indicators of compromise, including anomalous scheduled tasks, unexpected files, and unexplained log gaps.",
+    "mermaid_flowchart": "flowchart TD\n  A[\"Target Exposed ESG Web Interface\"]\n  B[\"Inject Malicious Command in Mail Log\"]\n  C[\"Execute Command via Vulnerable Web Service\"]\n  D[\"Escalate Privileges to Root\"]\n  E[\"Drop Files and Schedule Tasks for Persistence\"]\n  F[\"Erase Appliance Logs to Evade Detection\"]\n  A --> B\n  B --> C\n  C --> D\n  D --> E\n  E --> F",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\" rx=\"8\"/><rect x=\"25\" y=\"75\" width=\"100\" height=\"70\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"75\" y=\"105\" fill=\"#ef4444\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">Attacker</text><text x=\"75\" y=\"125\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\">Crafted Input</text><path d=\"M 130 110 L 175 110\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"180\" y=\"75\" width=\"110\" height=\"70\" rx=\"6\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"235\" y=\"105\" fill=\"#f97316\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">Web UI</text><text x=\"235\" y=\"125\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\">CVE-2026-151754</text><path d=\"M 295 110 L 340 110\" stroke=\"#f97316\" stroke-width=\"2\"/><rect x=\"345\" y=\"75\" width=\"105\" height=\"70\" rx=\"6\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"397\" y=\"105\" fill=\"#5eead4\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">ESG Shell</text><text x=\"397\" y=\"125\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\">Root Privilege</text><path d=\"M 455 110 L 495 110\" stroke=\"#5eead4\" stroke-width=\"2\"/><rect x=\"500\" y=\"75\" width=\"80\" height=\"70\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"540\" y=\"105\" fill=\"#ef4444\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Hijack</text><text x=\"540\" y=\"125\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"9\" text-anchor=\"middle\">Wipe Logs</text><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#ef4444\"/></marker></defs></svg>",
+    "verification_note": "Active exploitation was confirmed directly by vendor Barracuda Networks and reinforced by CISA's KEV addition.",
+    "sources": [
+      {
+        "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+        "source": "CISA Advisories"
+      },
+      {
+        "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+        "source": "The Hacker News"
+      },
+      {
+        "title": "CVE-2026-151754: Barracuda Email Security Gateway OS Command Injection Vulnerability (Barracuda Networks Email Security Gateway (ESG))",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-17T21:47:46+00:00"
   }
 ]
