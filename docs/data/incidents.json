@@ -62,5 +62,146 @@
       }
     ],
     "created_at": "2026-12-17T21:47:46+00:00"
+  },
+  {
+    "date": "2026-12-19",
+    "filename": "2026-12-19-active-exploitation-of-multiple-mitel-micollab-and-mivoice-r.html",
+    "headline": "Active Exploitation of Multiple Mitel MiCollab and MiVoice RCE Flaws",
+    "severity": "Critical",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "Threat actors are actively chaining and exploiting eight vulnerabilities in Mitel MiCollab and MiVoice solutions to gain unauthorized access and execute arbitrary commands.",
+    "what_happened": "Mitel confirmed that adversaries are actively exploiting eight vulnerabilities across MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) platforms. In response to confirmed exploitation, CISA added the impacted flaws to its Known Exploited Vulnerabilities catalog under Binding Operational Directive 26-04.\n\nThe compromised products are core unified communications and voice platforms widely deployed across public and enterprise environments. Successful exploitation allows adversaries to conduct unauthenticated remote code execution, execute operating system commands, escalate privileges, and gain unauthorized access to conferencing resources. The active campaign prompted Mitel to distribute hardening scripts alongside patches.",
+    "how_it_happened": "Adversaries leverage multiple exploitation paths across MiCollab components to achieve persistence and command execution:\n- Remote exploitation of CVE-2026-146888 enables unauthenticated command injection via the Audio, Web and Video Conferencing (AWV) component if an active conference call identifier is known.\n- Abuse of hard-coded credentials under CVE-2026-146879 grants unauthenticated access to embedded service accounts in AWV.\n- Insecure web server configurations allow unauthenticated attackers to execute pre-staged content in AWV.\n- Arbitrary file uploads under CVE-2026-146868 allow authenticated attackers to deploy files and execute code on the underlying web server.\n- Authenticated command injection and SQL injection (CVE-2026-146857, CVE-2026-146859) in AWV permit underlying operating system command execution.\n- Local privilege escalation via configuration file validation flaws in NuPoint Unified Messaging (NPM) allows system-level control.",
+    "why_it_happened": "Root causes include embedded hard-coded credentials, insufficient parameter sanitization, lack of file upload validation, and unsafe configuration handling in unified communications components. Defensive takeaways:\n- Rapidly apply vendor patches and execute updated Mitel hardening scripts across all exposed MiCollab and MiVoice instances.\n- Restrict public internet exposure of enterprise collaboration and conferencing interfaces.\n- Perform forensic triage to detect compromise prior to patch application as mandated by CISA BOD 26-04.\n- Implement strict network segmentation around voice and messaging infrastructure.",
+    "mermaid_flowchart": "flowchart TD\n  A[\"Discovery of Exposed Mitel MiCollab Asset\"]\n  B[\"Exploit Hard-coded Credentials or Conference IDs\"]\n  C[\"Abuse AWV Unauthenticated Command Injection\"]\n  D[\"Perform Arbitrary File Upload via Client Service\"]\n  E[\"Execute Arbitrary OS Commands and Escalation\"]\n  A --> B\n  B --> C\n  C --> D\n  D --> E",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\" rx=\"8\"/><text x=\"300\" y=\"25\" fill=\"#e5e9f2\" font-size=\"14\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">Mitel MiCollab Exploitation Chain</text><rect x=\"25\" y=\"60\" width=\"100\" height=\"80\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\" rx=\"6\"/><text x=\"75\" y=\"95\" fill=\"#ef4444\" font-size=\"11\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">Threat Actor</text><text x=\"75\" y=\"115\" fill=\"#e5e9f2\" font-size=\"9\" font-family=\"sans-serif\" text-anchor=\"middle\">Remote Access</text><path d=\"M125 100 L155 100\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"165\" y=\"60\" width=\"120\" height=\"80\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\" rx=\"6\"/><text x=\"225\" y=\"90\" fill=\"#f97316\" font-size=\"11\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">AWV Component</text><text x=\"225\" y=\"110\" fill=\"#e5e9f2\" font-size=\"9\" font-family=\"sans-serif\" text-anchor=\"middle\">Hard-coded Creds</text><text x=\"225\" y=\"125\" fill=\"#e5e9f2\" font-size=\"9\" font-family=\"sans-serif\" text-anchor=\"middle\">Command Injection</text><path d=\"M285 100 L315 100\" stroke=\"#f97316\" stroke-width=\"2\"/><rect x=\"325\" y=\"60\" width=\"120\" height=\"80\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\" rx=\"6\"/><text x=\"385\" y=\"90\" fill=\"#5eead4\" font-size=\"11\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">Client Service</text><text x=\"385\" y=\"110\" fill=\"#e5e9f2\" font-size=\"9\" font-family=\"sans-serif\" text-anchor=\"middle\">Arbitrary Upload</text><text x=\"385\" y=\"125\" fill=\"#e5e9f2\" font-size=\"9\" font-family=\"sans-serif\" text-anchor=\"middle\">Web Server Exec</text><path d=\"M445 100 L475 100\" stroke=\"#5eead4\" stroke-width=\"2\"/><rect x=\"485\" y=\"60\" width=\"95\" height=\"80\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\" rx=\"6\"/><text x=\"532\" y=\"95\" fill=\"#ef4444\" font-size=\"11\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">Host OS</text><text x=\"532\" y=\"115\" fill=\"#e5e9f2\" font-size=\"9\" font-family=\"sans-serif\" text-anchor=\"middle\">Full Control</text><rect x=\"25\" y=\"165\" width=\"555\" height=\"35\" fill=\"#182033\" rx=\"4\"/><text x=\"300\" y=\"187\" fill=\"#e5e9f2\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Mitigation: Vendor hardening script, BOD 26-04 patching, and conference isolation</text></svg>",
+    "verification_note": "Verified by Mitel's confirmation of active exploitation, CISA KEV catalog additions, and reporting from The Hacker News.",
+    "sources": [
+      {
+        "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+        "source": "The Hacker News"
+      },
+      {
+        "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+        "source": "CISA Advisories"
+      },
+      {
+        "title": "CVE-2026-146888: Mitel MiCollab OS Command Injection Vulnerability (Mitel MiCollab)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-146879: Mitel MiCollab Use of Hard-coded Credentials Vulnerability (Mitel MiCollab)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-146868: Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability (Mitel MiCollab and MiVoice)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-146859: Mitel MiCollab OS Command Injection Vulnerability (Mitel MiCollab)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-146857: Mitel MiCollab SQL Injection Vulnerability (Mitel MiCollab)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-155117: Mitel MiCollab Untrusted Search Path Vulnerability (Mitel MiCollab)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-155111: Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability (Mitel MiCollab)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-155112: Mitel MiCollab OS Command Injection Vulnerability (Mitel MiCollab)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-18T21:21:46+00:00"
+  },
+  {
+    "date": "2026-12-19",
+    "filename": "2026-12-19-cisa-flags-exploitation-of-barracuda-esg-pingam-and-drupal-f.html",
+    "headline": "CISA Flags Exploitation of Barracuda ESG, PingAM, and Drupal Flaws",
+    "severity": "Critical",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "Threat actors are actively exploiting perimeter and enterprise flaws in Barracuda ESG, PingAM, and Drupal Core to gain root access and steal data.",
+    "what_happened": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) added active exploits against Barracuda Email Security Gateway (ESG), Ping Identity PingAM, and Drupal Core to its Known Exploited Vulnerabilities catalog. The activity affects enterprise infrastructure, managed service providers, and self-hosted environments. Threat actors targeted an unauthenticated Barracuda ESG endpoint to gain root privileges on vulnerable edge appliances, prompting urgent vendor remediation. In addition, unauthenticated exploits were observed abusing input validation in Ping Identity PingAM to gain elevated privileges, alongside an authorization bypass flaw targeting Drupal Core JSON:API modules.",
+    "how_it_happened": "Attackers leveraged multiple exploitation vectors across unpatched perimeter appliances:\n- Threat actors targeted an unauthenticated mail log-related web endpoint on Barracuda ESG appliances (CVE-2026-151754).\n- Attackers placed crafted input into appliance log files and triggered the vulnerable component to execute arbitrary OS commands as the web worker, escalating to root access.\n- Adversaries established persistence by installing malicious files and clearing log entries to evade forensic detection.\n- Threat actors exploited Ping Identity PingAM (CVE-2026-133146) via disallowed inputs in self-service registration to register reserved usernames and claim elevated rights.\n- Attackers targeted Drupal Core (CVE-2026-154269) by abusing missing authorization in the JSON:API component to access restricted information without credentials.",
+    "why_it_happened": "Perimeter devices and exposed web components suffered from critical design defects:\n- Barracuda ESG contained an exposed, unauthenticated management endpoint that failed to sanitize log-derived input.\n- PingAM suffered from incomplete disallowed input filtering during self-service account registration.\n- Drupal Core failed to enforce proper access control checks within its JSON:API module.\n- Defensive takeaways require isolating edge web management interfaces from public exposure, enforcing strict ingress network access controls, and swiftly applying firmware security patches.",
+    "mermaid_flowchart": "flowchart TD\n    A[\"Threat Actor Probes Network Perimeter\"]\n    B[\"Access Unauthenticated ESG Log Web Endpoint\"]\n    C[\"Inject Crafted Content into Appliance Logs\"]\n    D[\"Trigger Arbitrary OS Command Execution\"]\n    E[\"Escalate to Root and Install Persistent Malware\"]\n    F[\"Delete System Log Entries to Evade Detection\"]\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\" rx=\"8\"/><rect x=\"30\" y=\"80\" width=\"120\" height=\"60\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\" rx=\"6\"/><text x=\"90\" y=\"108\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\" font-weight=\"bold\">Attacker</text><text x=\"90\" y=\"126\" fill=\"#ef4444\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Unauthenticated</text><line x1=\"150\" y1=\"110\" x2=\"220\" y2=\"110\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"4\"/><polygon points=\"220,105 230,110 220,115\" fill=\"#ef4444\"/><rect x=\"230\" y=\"65\" width=\"140\" height=\"90\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\" rx=\"6\"/><text x=\"300\" y=\"95\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\" font-weight=\"bold\">ESG Web Endpoint</text><text x=\"300\" y=\"115\" fill=\"#f97316\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">No Auth / Log Injection</text><text x=\"300\" y=\"135\" fill=\"#e5e9f2\" font-size=\"9\" font-family=\"sans-serif\" text-anchor=\"middle\">CVE-2026-151754</text><line x1=\"370\" y1=\"110\" x2=\"440\" y2=\"110\" stroke=\"#5eead4\" stroke-width=\"2\"/><polygon points=\"440,105 450,110 440,115\" fill=\"#5eead4\"/><rect x=\"450\" y=\"65\" width=\"120\" height=\"90\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\" rx=\"6\"/><text x=\"510\" y=\"95\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\" font-weight=\"bold\">Root Shell</text><text x=\"510\" y=\"115\" fill=\"#5eead4\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Command Execution</text><text x=\"510\" y=\"135\" fill=\"#e5e9f2\" font-size=\"9\" font-family=\"sans-serif\" text-anchor=\"middle\">Persistent Malware</text></svg>",
+    "verification_note": "Verified by CISA KEV catalog listings, Barracuda Networks patch advisories, and independent reporting from Dark Reading, BleepingComputer, and The Hacker News.",
+    "sources": [
+      {
+        "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+        "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
+        "source": "Dark Reading"
+      },
+      {
+        "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+        "source": "BleepingComputer"
+      },
+      {
+        "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+        "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+        "source": "The Hacker News"
+      },
+      {
+        "title": "CVE-2026-154269: Drupal Core Missing Authorization Vulnerability (Drupal Core)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-133146: Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability (Ping Identity PingAM)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-18T21:26:25+00:00"
+  },
+  {
+    "date": "2026-12-19",
+    "filename": "2026-12-19-acronis-backup-cpanel-plugin-targeted-in-privilege-escalatio.html",
+    "headline": "Acronis Backup cPanel Plugin Targeted in Privilege Escalation Zero-Day Exploits",
+    "severity": "High",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "Attackers are actively exploiting two high-severity flaws in the Acronis Backup plugin for cPanel to escalate privileges on Linux hosting servers.",
+    "what_happened": "Threat actors launched limited, targeted attacks exploiting two high-severity vulnerabilities in the Acronis Backup plugin for cPanel and WHM. The plugin connects Linux web hosting servers to Acronis cloud backup infrastructure to manage accounts, databases, websites, and mailboxes. While the exact identities of the attackers, dates, and total number of victim organizations remain undisclosed, the active in-the-wild exploitation was confirmed by Acronis, CISA KEV listings, and the Canadian Centre for Cyber Security. The attacks pose a particular threat to shared hosting environments where users operate with low-privileged system accounts.",
+    "how_it_happened": "Attackers who possessed low-privileged local user access on an affected Linux hosting machine chained or independently used two local vulnerabilities to elevate system privileges: - CVE-2026-152070: An improper authorization flaw within the plugin's system log collection routines allows a local user to bypass permission checks. - CVE-2026-152079: An operating system command injection vulnerability where untrusted attacker-controlled input is executed directly inside commands run by the hosting server. - Exploitation requires local access with low privileges and no user interaction, granting attackers elevated capabilities across the underlying host.",
+    "why_it_happened": "The attacks succeeded due to software design weaknesses within the Acronis Backup cPanel plugin prior to build 1.9.3.1039, specifically inadequate validation of operating system command strings and deficient authorization controls on log collection mechanisms. Key defensive takeaways: - Immediately upgrade the Acronis Backup plugin to build 1.9.3.1039 (HF5) or later, ensuring the protection agent is on version C26.11. - Audit existing protection plans for unauthorized configuration changes and inspect Backup Options for unknown pre- or post-commands. - If compromise is suspected, regenerate local API client credentials by replacing the existing client ID and secret.",
+    "mermaid_flowchart": "flowchart TD\n    A[\"Attacker Holds Low Privileged Account on Linux Host\"]\n    B[\"Local Access Established to cPanel WHM Server\"]\n    C[\"Trigger Improper Authorization in Log Collection CVE-2026-152070\"]\n    D[\"Execute Input via OS Command Injection CVE-2026-152079\"]\n    E[\"Local Privilege Escalation to Higher System Access\"]\n    F[\"Persistent Access via Compromised Backup Plans and API Keys\"]\n    A --> B\n    B --> C\n    B --> D\n    C --> E\n    D --> E\n    E --> F",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"30\" y=\"80\" width=\"120\" height=\"60\" rx=\"6\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"90\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">Low-Priv User</text><text x=\"90\" y=\"125\" fill=\"#5eead4\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Local Shell</text><line x1=\"150\" y1=\"110\" x2=\"210\" y2=\"110\" stroke=\"#f97316\" stroke-width=\"2\" stroke-dasharray=\"4\"/><polygon points=\"210,105 220,110 210,115\" fill=\"#f97316\"/><rect x=\"220\" y=\"45\" width=\"160\" height=\"55\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"300\" y=\"68\" fill=\"#e5e9f2\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\">CVE-2026-152070</text><text x=\"300\" y=\"86\" fill=\"#ef4444\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Log Auth Bypass</text><rect x=\"220\" y=\"120\" width=\"160\" height=\"55\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"300\" y=\"143\" fill=\"#e5e9f2\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\">CVE-2026-152079</text><text x=\"300\" y=\"161\" fill=\"#ef4444\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">OS Command Injection</text><line x1=\"380\" y1=\"72\" x2=\"440\" y2=\"100\" stroke=\"#f97316\" stroke-width=\"2\"/><line x1=\"380\" y1=\"148\" x2=\"440\" y2=\"120\" stroke=\"#f97316\" stroke-width=\"2\"/><polygon points=\"440,105 450,110 440,115\" fill=\"#f97316\"/><rect x=\"450\" y=\"80\" width=\"120\" height=\"60\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"510\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">Full Server</text><text x=\"510\" y=\"125\" fill=\"#ef4444\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Privilege Escalation</text></svg>",
+    "verification_note": "Verified by CISA KEV catalog listings (CVE-2026-152070, CVE-2026-152079), Acronis's confirmation of targeted attacks, and The Hacker News.",
+    "sources": [
+      {
+        "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+        "source": "The Hacker News"
+      },
+      {
+        "title": "CVE-2026-152070: Acronis Backup Improper Authorization Vulnerability (Acronis Acronis Backup)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-152079: Acronis Backup OS Command Injection Vulnerability (Acronis Acronis Backup)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-18T21:35:43+00:00"
   }
 ]

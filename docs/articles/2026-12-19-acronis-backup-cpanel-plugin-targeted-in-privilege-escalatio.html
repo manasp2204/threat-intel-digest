@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acronis Backup cPanel Plugin Targeted in Privilege Escalation Zero-Day Exploits | Threat Intel Digest</title>
+<meta name="description" content="Attackers are actively exploiting two high-severity flaws in the Acronis Backup plugin for cPanel to escalate privileges on Linux hosting servers.">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--border:#232d45;--text:#e5e9f2;--muted:#93a0ba;--accent:#5eead4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.site-header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b0f17}
+.badge.Critical{background:#ef4444}
+.badge.High{background:#f97316}
+.badge.Medium{background:#eab308}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--border);color:var(--muted);background:var(--panel2)}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center}
+
+.back{display:inline-block;margin-bottom:16px;font-size:14px}
+h1.title{font-size:1.9rem;line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lede{font-size:1.1rem;color:var(--muted);margin:6px 0 20px}
+.figure{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:10px;margin:18px 0}
+.figure svg{display:block;width:100%;height:auto}
+section.block{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 20px 14px;margin:16px 0}
+section.block h2{font-size:1.15rem;margin:14px 0 6px}
+section.block p{margin:.5em 0}
+section.block ul{margin:.5em 0;padding-left:22px}
+.diagram{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0;overflow-x:auto}
+.diagram h2{font-size:1.15rem;margin:0 0 10px}
+pre.mermaid{margin:0;text-align:center;background:transparent;color:var(--text)}
+pre.mermaid-failed{text-align:left;white-space:pre-wrap;font-size:13px;color:var(--muted)}
+.sources li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Back to archive</a>
+  <div class="meta">
+    <span class="badge High">High</span>
+    <span class="tag">Vulnerability Exploitation</span>
+    <span class="muted">2026-12-19</span>
+  </div>
+  <h1 class="title">Acronis Backup cPanel Plugin Targeted in Privilege Escalation Zero-Day Exploits</h1>
+  <p class="lede">Attackers are actively exploiting two high-severity flaws in the Acronis Backup plugin for cPanel to escalate privileges on Linux hosting servers.</p>
+
+  <div class="figure" role="img" aria-label="Visual memory anchor"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="220" fill="#121826"/><rect x="30" y="80" width="120" height="60" rx="6" fill="#182033" stroke="#5eead4" stroke-width="2"/><text x="90" y="105" fill="#e5e9f2" font-size="12" font-family="sans-serif" text-anchor="middle">Low-Priv User</text><text x="90" y="125" fill="#5eead4" font-size="10" font-family="sans-serif" text-anchor="middle">Local Shell</text><line x1="150" y1="110" x2="210" y2="110" stroke="#f97316" stroke-width="2" stroke-dasharray="4"/><polygon points="210,105 220,110 210,115" fill="#f97316"/><rect x="220" y="45" width="160" height="55" rx="6" fill="#182033" stroke="#ef4444" stroke-width="2"/><text x="300" y="68" fill="#e5e9f2" font-size="11" font-family="sans-serif" text-anchor="middle">CVE-2026-152070</text><text x="300" y="86" fill="#ef4444" font-size="10" font-family="sans-serif" text-anchor="middle">Log Auth Bypass</text><rect x="220" y="120" width="160" height="55" rx="6" fill="#182033" stroke="#ef4444" stroke-width="2"/><text x="300" y="143" fill="#e5e9f2" font-size="11" font-family="sans-serif" text-anchor="middle">CVE-2026-152079</text><text x="300" y="161" fill="#ef4444" font-size="10" font-family="sans-serif" text-anchor="middle">OS Command Injection</text><line x1="380" y1="72" x2="440" y2="100" stroke="#f97316" stroke-width="2"/><line x1="380" y1="148" x2="440" y2="120" stroke="#f97316" stroke-width="2"/><polygon points="440,105 450,110 440,115" fill="#f97316"/><rect x="450" y="80" width="120" height="60" rx="6" fill="#182033" stroke="#ef4444" stroke-width="2"/><text x="510" y="105" fill="#e5e9f2" font-size="12" font-family="sans-serif" text-anchor="middle">Full Server</text><text x="510" y="125" fill="#ef4444" font-size="10" font-family="sans-serif" text-anchor="middle">Privilege Escalation</text></svg></div>
+
+  <section class="block"><h2>&#128269; What happened</h2><p>Threat actors launched limited, targeted attacks exploiting two high-severity vulnerabilities in the Acronis Backup plugin for cPanel and WHM. The plugin connects Linux web hosting servers to Acronis cloud backup infrastructure to manage accounts, databases, websites, and mailboxes. While the exact identities of the attackers, dates, and total number of victim organizations remain undisclosed, the active in-the-wild exploitation was confirmed by Acronis, CISA KEV listings, and the Canadian Centre for Cyber Security. The attacks pose a particular threat to shared hosting environments where users operate with low-privileged system accounts.</p></section>
+  <section class="block"><h2>&#9881;&#65039; How it happened</h2><p>Attackers who possessed low-privileged local user access on an affected Linux hosting machine chained or independently used two local vulnerabilities to elevate system privileges: - CVE-2026-152070: An improper authorization flaw within the plugin&#x27;s system log collection routines allows a local user to bypass permission checks. - CVE-2026-152079: An operating system command injection vulnerability where untrusted attacker-controlled input is executed directly inside commands run by the hosting server. - Exploitation requires local access with low privileges and no user interaction, granting attackers elevated capabilities across the underlying host.</p></section>
+
+  <div class="diagram">
+    <h2>&#129504; Attack chain</h2>
+    <pre class="mermaid">flowchart TD
+    A[&quot;Attacker Holds Low Privileged Account on Linux Host&quot;]
+    B[&quot;Local Access Established to cPanel WHM Server&quot;]
+    C[&quot;Trigger Improper Authorization in Log Collection CVE-2026-152070&quot;]
+    D[&quot;Execute Input via OS Command Injection CVE-2026-152079&quot;]
+    E[&quot;Local Privilege Escalation to Higher System Access&quot;]
+    F[&quot;Persistent Access via Compromised Backup Plans and API Keys&quot;]
+    A --&gt; B
+    B --&gt; C
+    B --&gt; D
+    C --&gt; E
+    D --&gt; E
+    E --&gt; F</pre>
+  </div>
+
+  <section class="block"><h2>&#10067; Why it happened</h2><p>The attacks succeeded due to software design weaknesses within the Acronis Backup cPanel plugin prior to build 1.9.3.1039, specifically inadequate validation of operating system command strings and deficient authorization controls on log collection mechanisms. Key defensive takeaways: - Immediately upgrade the Acronis Backup plugin to build 1.9.3.1039 (HF5) or later, ensuring the protection agent is on version C26.11. - Audit existing protection plans for unauthorized configuration changes and inspect Backup Options for unknown pre- or post-commands. - If compromise is suspected, regenerate local API client credentials by replacing the existing client ID and secret.</p></section>
+
+  <section class="block sources">
+    <h2>&#128279; Verified sources</h2>
+    <p class="muted"><strong>Cross-source verification:</strong> Verified by CISA KEV catalog listings (CVE-2026-152070, CVE-2026-152079), Acronis&#x27;s confirmation of targeted attacks, and The Hacker News.</p>
+    <ul><li><a href="https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks</a> <span class="muted">&mdash; The Hacker News</span></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank" rel="noopener noreferrer">CVE-2026-152070: Acronis Backup Improper Authorization Vulnerability (Acronis Acronis Backup)</a> <span class="muted">&mdash; CISA KEV</span></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079" target="_blank" rel="noopener noreferrer">CVE-2026-152079: Acronis Backup OS Command Injection Vulnerability (Acronis Acronis Backup)</a> <span class="muted">&mdash; CISA KEV</span></li></ul>
+  </section>
+  <footer>AI-generated analysis. Verify details against the original sources above.</footer>
+</div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict',suppressErrorRendering:true,flowchart:{htmlLabels:true,curve:'basis'}});
+const el=document.querySelector('pre.mermaid');
+if(el){
+  const code=el.textContent;
+  try{ await mermaid.run({nodes:[el]}); }
+  catch(e){
+    console.error('Mermaid render failed',e);
+    el.removeAttribute('data-processed');
+    el.className='mermaid-failed';
+    el.textContent=code;
+  }
+}
+</script>
+</body>
+</html>
