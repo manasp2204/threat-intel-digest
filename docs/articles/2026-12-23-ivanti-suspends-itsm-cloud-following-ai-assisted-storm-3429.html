@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ivanti Suspends ITSM Cloud Following AI-Assisted Storm-3429 Attack on Entra ID Integrations | Threat Intel Digest</title>
+<meta name="description" content="Ivanti suspended all ITSM cloud services after threat actor Storm-3429 used AI-driven tooling to abuse compromised credentials and service principals across Microsoft Entra ID tenants.">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--border:#232d45;--text:#e5e9f2;--muted:#93a0ba;--accent:#5eead4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.site-header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b0f17}
+.badge.Critical{background:#ef4444}
+.badge.High{background:#f97316}
+.badge.Medium{background:#eab308}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--border);color:var(--muted);background:var(--panel2)}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center}
+
+.back{display:inline-block;margin-bottom:16px;font-size:14px}
+h1.title{font-size:1.9rem;line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lede{font-size:1.1rem;color:var(--muted);margin:6px 0 20px}
+.figure{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:10px;margin:18px 0}
+.figure svg{display:block;width:100%;height:auto}
+section.block{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 20px 14px;margin:16px 0}
+section.block h2{font-size:1.15rem;margin:14px 0 6px}
+section.block p{margin:.5em 0}
+section.block ul{margin:.5em 0;padding-left:22px}
+.diagram{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0;overflow-x:auto}
+.diagram h2{font-size:1.15rem;margin:0 0 10px}
+pre.mermaid{margin:0;text-align:center;background:transparent;color:var(--text)}
+pre.mermaid-failed{text-align:left;white-space:pre-wrap;font-size:13px;color:var(--muted)}
+.sources li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Back to archive</a>
+  <div class="meta">
+    <span class="badge Critical">Critical</span>
+    <span class="tag">Data Breach</span>
+    <span class="muted">2026-12-23</span>
+  </div>
+  <h1 class="title">Ivanti Suspends ITSM Cloud Following AI-Assisted Storm-3429 Attack on Entra ID Integrations</h1>
+  <p class="lede">Ivanti suspended all ITSM cloud services after threat actor Storm-3429 used AI-driven tooling to abuse compromised credentials and service principals across Microsoft Entra ID tenants.</p>
+
+  <div class="figure" role="img" aria-label="Visual memory anchor"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="220" fill="#121826"/><rect x="25" y="80" width="120" height="60" rx="6" fill="#182033" stroke="#ef4444" stroke-width="2"/><text x="85" y="107" fill="#e5e9f2" font-size="11" font-family="sans-serif" text-anchor="middle" font-weight="bold">Storm-3429</text><text x="85" y="125" fill="#ef4444" font-size="10" font-family="sans-serif" text-anchor="middle">Agentic AI Tool</text><line x1="145" y1="110" x2="205" y2="110" stroke="#f97316" stroke-width="2" stroke-dasharray="4"/><polygon points="205,106 215,110 205,114" fill="#f97316"/><rect x="215" y="80" width="150" height="60" rx="6" fill="#182033" stroke="#f97316" stroke-width="2"/><text x="290" y="107" fill="#e5e9f2" font-size="11" font-family="sans-serif" text-anchor="middle" font-weight="bold">Ivanti ITSM Cloud</text><text x="290" y="125" fill="#f97316" font-size="10" font-family="sans-serif" text-anchor="middle">Stolen Client Secrets</text><line x1="365" y1="110" x2="425" y2="110" stroke="#5eead4" stroke-width="2"/><polygon points="425,106 435,110 425,114" fill="#5eead4"/><rect x="435" y="80" width="140" height="60" rx="6" fill="#182033" stroke="#5eead4" stroke-width="2"/><text x="505" y="107" fill="#e5e9f2" font-size="11" font-family="sans-serif" text-anchor="middle" font-weight="bold">Entra ID / Graph</text><text x="505" y="125" fill="#5eead4" font-size="10" font-family="sans-serif" text-anchor="middle">Mailbox Recon</text><text x="300" y="40" fill="#e5e9f2" font-size="13" font-family="sans-serif" text-anchor="middle" font-weight="bold">AI-Driven Non-Interactive Credential Abuse</text></svg></div>
+
+  <section class="block"><h2>&#128269; What happened</h2><p>Ivanti suspended all cloud environments for its IT Service Management (ITSM) platform after discovering an AI-assisted cyberattack. Initial activity was identified in the Washington data center region before spreading across additional environments around December 20, with unauthorized logins tracing to Hong Kong, China, and Singapore. Following initial containment attempts such as VPN and service restrictions, Ivanti took all ITSM cloud environments completely offline on December 21. Microsoft corroborated the intrusion, attributing the campaign to threat group Storm-3429. Ivanti confirmed that the attack affected the ITSM service directly and warned that credentials harvested during the incident were abused in a limited number of customer environments.</p></section>
+  <section class="block"><h2>&#9881;&#65039; How it happened</h2><p>The attack sequence leveraged automated tooling and compromised application secrets without requiring interactive user logins:<br>- Storm-3429 obtained service principal and application integration credentials associated with Ivanti implementations in Microsoft Entra ID tenants.<br>- Threat actors utilized an agentic offensive framework (AOF) incorporating AI-driven penetration testing tooling (such as ARTEX) to automate multi-step exploitation and abuse legitimate ITSM functionality.<br>- Stolen client secrets and OAuth credentials were used to authenticate to Microsoft Graph API and Entra ID (T1078.004 - Valid Accounts: Cloud Accounts).<br>- The automated tooling performed rapid cloud reconnaissance and accessed organization resources without human intervention bottlenecks (T1087.004 - Account Discovery: Cloud Account).<br>- The actor executed mailbox searches and targeted data exfiltration across victim Microsoft 365 environments (T1114.002 - Email Collection: Remote Email Collection).<br>- Persistent access was established via abused service principals and application integrations across connected cloud services (T1098 - Account Manipulation).</p></section>
+
+  <div class="diagram">
+    <h2>&#129504; Attack chain</h2>
+    <pre class="mermaid">flowchart TD
+    A[&quot;Threat Actor deploys Agentic Offensive Framework&quot;]
+    B[&quot;Harvest Client Secrets and Service Principal Keys&quot;]
+    C[&quot;Authenticate to Microsoft Entra ID Tenants&quot;]
+    D[&quot;Query Microsoft Graph API Non-Interactively&quot;]
+    E[&quot;Reconnaissance and Automated Mailbox Searching&quot;]
+    F[&quot;Establish Persistence and Cross-Cloud Escalation&quot;]
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+    E --&gt; F</pre>
+  </div>
+
+  <section class="block"><h2>&#10067; Why it happened</h2><p>The incident highlights critical architectural exposure in cloud integration secrets and identity trust boundaries:<br>- Threat actors bypassed traditional user protections by exploiting non-human identities, targeting high-privilege application client secrets and OAuth tokens stored within or used by the ITSM platform.<br>- Autonomous AI agentic offensive frameworks allowed the adversary to rapidly chain discovered credentials, discover relationships, and traverse APIs at machine speed.<br>- Defensive takeaway: Treat service principals, application secrets, and integration tokens with identical scrutiny as privileged administrative credentials.<br>- Defensive takeaway: Monitor Microsoft Entra ID and Microsoft Graph API logs for anomalous non-interactive logins originating from unusual IP address ranges.<br>- Defensive takeaway: Disable unnecessary features such as Anonymous User access and enforce aggressive credential rotation across cloud integrations.</p></section>
+
+  <section class="block sources">
+    <h2>&#128279; Verified sources</h2>
+    <p class="muted"><strong>Cross-source verification:</strong> Ivanti confirmed suspending its ITSM cloud following an attack, corroborated by Microsoft&#x27;s threat intelligence report on Storm-3429.</p>
+    <ul><li><a href="https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/" target="_blank" rel="noopener noreferrer">Ivanti shuts down ITSM cloud services after AI-driven cyberattack</a> <span class="muted">&mdash; BleepingComputer</span></li><li><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" target="_blank" rel="noopener noreferrer">Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</a> <span class="muted">&mdash; The Hacker News</span></li></ul>
+  </section>
+  <footer>AI-generated analysis. Verify details against the original sources above.</footer>
+</div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict',suppressErrorRendering:true,flowchart:{htmlLabels:true,curve:'basis'}});
+const el=document.querySelector('pre.mermaid');
+if(el){
+  const code=el.textContent;
+  try{ await mermaid.run({nodes:[el]}); }
+  catch(e){
+    console.error('Mermaid render failed',e);
+    el.removeAttribute('data-processed');
+    el.className='mermaid-failed';
+    el.textContent=code;
+  }
+}
+</script>
+</body>
+</html>

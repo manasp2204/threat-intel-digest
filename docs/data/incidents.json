@@ -318,5 +318,91 @@
       }
     ],
     "created_at": "2026-12-22T00:06:23+00:00"
+  },
+  {
+    "date": "2026-12-23",
+    "filename": "2026-12-23-apple-patches-mobilebackup-zero-day-vulnerability-cve-2026-1.html",
+    "headline": "Apple Patches MobileBackup Zero-Day Vulnerability CVE-2026-145459 Exploited in Targeted Attacks",
+    "severity": "High",
+    "category": "Zero-Day Exploit",
+    "one_line_summary": "Apple and CISA confirmed active exploitation of a high-severity zero-day flaw in MobileBackup that enables arbitrary code execution via malicious SQLite databases.",
+    "what_happened": "Apple and CISA confirmed active in-the-wild exploitation of a high-severity zero-day vulnerability in MobileBackup, affecting iOS and iPadOS devices. Discovered by Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab, the flaw was used in extremely sophisticated targeted cyberattacks against specific individuals prior to iOS 27.3. MobileBackup is an internal system framework responsible for creating, managing, and restoring backups on iPhones and iPads. Given Citizen Lab's involvement, the exploit is suspected to be part of mercenary spyware operations against targeted members of civil society. The vulnerability impacts a wide range of devices, including older and newer iPad Pro, iPad Air, and iPad mini models. Apple released security updates in iOS 27.3.1 and iPadOS 27.3.1 to mitigate ongoing risks.",
+    "how_it_happened": "- Attackers target MobileBackup, an internal framework responsible for device backup operations on iOS and iPadOS.\n- The threat actor delivers or generates a maliciously crafted SQLite database designed to exploit processing logic during backup workflows.\n- A SQL injection vulnerability, tracked as CVE-2026-145459, is triggered when the system framework processes the malicious database.\n- The SQL injection flaw allows attackers to modify database statements, bypass internal protection mechanisms, escalate privileges, and execute arbitrary system commands.\n- Apple addressed the issue by restricting the specific folders where SQLite databases are permitted to be processed during backup operations.",
+    "why_it_happened": "- Root Cause: MobileBackup improperly validated and processed untrusted SQLite database inputs from unrestricted file locations during device backup routines, exposing a SQL injection flaw.\n- High-Value Target Vector: Internal backup frameworks handle sensitive application data and elevated permissions, making them prime targets for zero-day mercenary spyware operations.\n- Defensive Takeaway: System architectures must enforce strict path restrictions and input validation on file parsers and database engines.\n- Defensive Takeaway: Organizations should rapidly deploy patch updates for iOS 27.3.1 and iPadOS 27.3.1 to mitigate active in-the-wild zero-day exploitation risks across enterprise mobile fleets.",
+    "mermaid_flowchart": "flowchart TD\n    A[\"Target Selection: Targeted Individuals\"] --> B[\"Craft Malicious Database: SQLite Payload\"]\n    B --> C[\"Trigger Backup: MobileBackup Framework\"]\n    C --> D[\"SQL Injection: CVE-2026-145459\"]\n    D --> E[\"Bypass Protections: Privilege Escalation\"]\n    E --> F[\"Arbitrary Code Execution: Compromise Device\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"30\" y=\"70\" width=\"130\" height=\"80\" rx=\"8\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"95\" y=\"105\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"middle\">Crafted SQLite</text><text x=\"95\" y=\"125\" fill=\"#f97316\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">Malicious Input</text><path d=\"M 160 110 L 200 110\" stroke=\"#f97316\" stroke-width=\"2\"/><rect x=\"210\" y=\"70\" width=\"160\" height=\"80\" rx=\"8\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"290\" y=\"100\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"middle\">MobileBackup</text><text x=\"290\" y=\"120\" fill=\"#ef4444\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">CVE-2026-145459</text><path d=\"M 370 110 L 410 110\" stroke=\"#ef4444\" stroke-width=\"2\"/><rect x=\"420\" y=\"70\" width=\"150\" height=\"80\" rx=\"8\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"495\" y=\"105\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"middle\">Code Execution</text><text x=\"495\" y=\"125\" fill=\"#5eead4\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">Device Hijack</text></svg>",
+    "verification_note": "Apple and CISA confirmed active in-the-wild exploitation of the MobileBackup zero-day vulnerability.",
+    "sources": [
+      {
+        "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+        "source": "BleepingComputer"
+      },
+      {
+        "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+        "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+        "source": "The Hacker News"
+      },
+      {
+        "title": "CVE-2026-145459: Apple iOS and iPadOS SQL Injection Vulnerability (Apple iOS and iPadOS)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-22T22:30:22+00:00"
+  },
+  {
+    "date": "2026-12-23",
+    "filename": "2026-12-23-cisa-warns-of-active-exploitation-in-servicenow-ai-platform.html",
+    "headline": "CISA Warns of Active Exploitation in ServiceNow AI Platform Unsafe Reflection Flaw",
+    "severity": "Critical",
+    "category": "Zero-Day Exploit",
+    "one_line_summary": "Unauthenticated attackers are actively exploiting an unsafe reflection vulnerability in ServiceNow AI Platform to execute arbitrary remote code.",
+    "what_happened": "CISA added CVE-2026-138442 to its Known Exploited Vulnerabilities catalog following evidence of active exploitation in the wild. The flaw impacts the ServiceNow AI Platform and allows unauthenticated remote threat actors to execute arbitrary code. In response to the active exploitation threats targeting enterprise systems, federal agencies subject to Binding Operational Directive 26-04 are mandated to remediate the vulnerability rapidly, conduct forensics checks for prior compromise on exposed assets, and evaluate cloud service compliance.",
+    "how_it_happened": "Threat actors exploit an unsafe reflection weakness (CVE-2026-138442) stemming from the use of externally-controlled input to select classes or code (T1190).\n- Threat actor sends crafted input to a publicly exposed ServiceNow AI Platform instance.\n- Unauthenticated request leverages externally-controlled inputs during code/class selection.\n- Malicious input triggers unsafe reflection within the platform backend.\n- Script sandbox restrictions are bypassed.\n- Threat actor achieves arbitrary code execution on the underlying instance (T1059).",
+    "why_it_happened": "The vulnerability exists because the platform accepts externally-controlled input to select classes or code without proper validation, leading to unsafe reflection and sandbox evasion. Organizations must prioritize risk-based vulnerability management and execute forensic triage to verify system integrity.\n- Validate and sanitize external input used in class reflection mechanisms.\n- Enforce strict script sandbox boundaries to block arbitrary code execution.\n- Prioritize rapid patching and forensic triage on all internet-facing assets per CISA KEV guidelines.",
+    "mermaid_flowchart": "flowchart TD\n    A[\"Unauthenticated Access\"] --> B[\"Send Crafted External Input\"]\n    B --> C[\"Unsafe Class Selection\"]\n    C --> D[\"Bypass Script Sandbox\"]\n    D --> E[\"Arbitrary Code Execution\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\" rx=\"8\"/><rect x=\"30\" y=\"80\" width=\"120\" height=\"70\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\" rx=\"6\"/><text x=\"90\" y=\"110\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">Remote Attacker</text><text x=\"90\" y=\"130\" fill=\"#ef4444\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Unauthenticated</text><path d=\"M150 115 L210 115\" stroke=\"#f97316\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"210\" y=\"80\" width=\"150\" height=\"70\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\" rx=\"6\"/><text x=\"285\" y=\"110\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">CVE-2026-138442</text><text x=\"285\" y=\"130\" fill=\"#f97316\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Unsafe Reflection</text><path d=\"M360 115 L420 115\" stroke=\"#5eead4\" stroke-width=\"2\"/><rect x=\"420\" y=\"80\" width=\"150\" height=\"70\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\" rx=\"6\"/><text x=\"495\" y=\"110\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">ServiceNow AI</text><text x=\"495\" y=\"130\" fill=\"#5eead4\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Sandbox Bypass &amp; RCE</text><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#f97316\"/></marker></defs></svg>",
+    "verification_note": "CISA verified active in-the-wild exploitation by adding CVE-2026-138442 to its Known Exploited Vulnerabilities Catalog.",
+    "sources": [
+      {
+        "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "source": "CISA Advisories"
+      },
+      {
+        "title": "CVE-2026-138442: ServiceNow AI Platform Unsafe Reflection Vulnerability (ServiceNow ServiceNow AI Platform)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-22T22:39:12+00:00"
+  },
+  {
+    "date": "2026-12-23",
+    "filename": "2026-12-23-ivanti-suspends-itsm-cloud-following-ai-assisted-storm-3429.html",
+    "headline": "Ivanti Suspends ITSM Cloud Following AI-Assisted Storm-3429 Attack on Entra ID Integrations",
+    "severity": "Critical",
+    "category": "Data Breach",
+    "one_line_summary": "Ivanti suspended all ITSM cloud services after threat actor Storm-3429 used AI-driven tooling to abuse compromised credentials and service principals across Microsoft Entra ID tenants.",
+    "what_happened": "Ivanti suspended all cloud environments for its IT Service Management (ITSM) platform after discovering an AI-assisted cyberattack. Initial activity was identified in the Washington data center region before spreading across additional environments around December 20, with unauthorized logins tracing to Hong Kong, China, and Singapore. Following initial containment attempts such as VPN and service restrictions, Ivanti took all ITSM cloud environments completely offline on December 21. Microsoft corroborated the intrusion, attributing the campaign to threat group Storm-3429. Ivanti confirmed that the attack affected the ITSM service directly and warned that credentials harvested during the incident were abused in a limited number of customer environments.",
+    "how_it_happened": "The attack sequence leveraged automated tooling and compromised application secrets without requiring interactive user logins:\n- Storm-3429 obtained service principal and application integration credentials associated with Ivanti implementations in Microsoft Entra ID tenants.\n- Threat actors utilized an agentic offensive framework (AOF) incorporating AI-driven penetration testing tooling (such as ARTEX) to automate multi-step exploitation and abuse legitimate ITSM functionality.\n- Stolen client secrets and OAuth credentials were used to authenticate to Microsoft Graph API and Entra ID (T1078.004 - Valid Accounts: Cloud Accounts).\n- The automated tooling performed rapid cloud reconnaissance and accessed organization resources without human intervention bottlenecks (T1087.004 - Account Discovery: Cloud Account).\n- The actor executed mailbox searches and targeted data exfiltration across victim Microsoft 365 environments (T1114.002 - Email Collection: Remote Email Collection).\n- Persistent access was established via abused service principals and application integrations across connected cloud services (T1098 - Account Manipulation).",
+    "why_it_happened": "The incident highlights critical architectural exposure in cloud integration secrets and identity trust boundaries:\n- Threat actors bypassed traditional user protections by exploiting non-human identities, targeting high-privilege application client secrets and OAuth tokens stored within or used by the ITSM platform.\n- Autonomous AI agentic offensive frameworks allowed the adversary to rapidly chain discovered credentials, discover relationships, and traverse APIs at machine speed.\n- Defensive takeaway: Treat service principals, application secrets, and integration tokens with identical scrutiny as privileged administrative credentials.\n- Defensive takeaway: Monitor Microsoft Entra ID and Microsoft Graph API logs for anomalous non-interactive logins originating from unusual IP address ranges.\n- Defensive takeaway: Disable unnecessary features such as Anonymous User access and enforce aggressive credential rotation across cloud integrations.",
+    "mermaid_flowchart": "flowchart TD\n    A[\"Threat Actor deploys Agentic Offensive Framework\"]\n    B[\"Harvest Client Secrets and Service Principal Keys\"]\n    C[\"Authenticate to Microsoft Entra ID Tenants\"]\n    D[\"Query Microsoft Graph API Non-Interactively\"]\n    E[\"Reconnaissance and Automated Mailbox Searching\"]\n    F[\"Establish Persistence and Cross-Cloud Escalation\"]\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"25\" y=\"80\" width=\"120\" height=\"60\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"85\" y=\"107\" fill=\"#e5e9f2\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\" font-weight=\"bold\">Storm-3429</text><text x=\"85\" y=\"125\" fill=\"#ef4444\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Agentic AI Tool</text><line x1=\"145\" y1=\"110\" x2=\"205\" y2=\"110\" stroke=\"#f97316\" stroke-width=\"2\" stroke-dasharray=\"4\"/><polygon points=\"205,106 215,110 205,114\" fill=\"#f97316\"/><rect x=\"215\" y=\"80\" width=\"150\" height=\"60\" rx=\"6\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"290\" y=\"107\" fill=\"#e5e9f2\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\" font-weight=\"bold\">Ivanti ITSM Cloud</text><text x=\"290\" y=\"125\" fill=\"#f97316\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Stolen Client Secrets</text><line x1=\"365\" y1=\"110\" x2=\"425\" y2=\"110\" stroke=\"#5eead4\" stroke-width=\"2\"/><polygon points=\"425,106 435,110 425,114\" fill=\"#5eead4\"/><rect x=\"435\" y=\"80\" width=\"140\" height=\"60\" rx=\"6\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"505\" y=\"107\" fill=\"#e5e9f2\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\" font-weight=\"bold\">Entra ID / Graph</text><text x=\"505\" y=\"125\" fill=\"#5eead4\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Mailbox Recon</text><text x=\"300\" y=\"40\" fill=\"#e5e9f2\" font-size=\"13\" font-family=\"sans-serif\" text-anchor=\"middle\" font-weight=\"bold\">AI-Driven Non-Interactive Credential Abuse</text></svg>",
+    "verification_note": "Ivanti confirmed suspending its ITSM cloud following an attack, corroborated by Microsoft's threat intelligence report on Storm-3429.",
+    "sources": [
+      {
+        "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+        "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+        "source": "BleepingComputer"
+      },
+      {
+        "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+        "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+        "source": "The Hacker News"
+      }
+    ],
+    "created_at": "2026-12-22T22:43:24+00:00"
   }
 ]
