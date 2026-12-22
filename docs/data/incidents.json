@@ -269,5 +269,54 @@
       }
     ],
     "created_at": "2026-12-19T20:54:00+00:00"
+  },
+  {
+    "date": "2026-12-22",
+    "filename": "2026-12-22-auroraex-scam-deploys-ghostbroker-and-darkswordbroker-malwar.html",
+    "headline": "AuroraEx Scam Deploys GhostBroker and DarkSwordBroker Malware to Target Crypto Wallets",
+    "severity": "Critical",
+    "category": "Malware Campaign",
+    "one_line_summary": "The AuroraEx investment scam is distributing sophisticated Android and iOS malware to root devices and exfiltrate data from over 150 cryptocurrency wallet applications.",
+    "what_happened": "The AuroraEx investment platform, operational since May 2025, has evolved from a web-based cryptocurrency scam into a mobile malware distribution vector. In October 2026, operators forced users to migrate from the web platform to native mobile applications, citing security concerns. This transition facilitates the deployment of two distinct malware families: GhostBroker for Android and DarkSwordBroker for iOS. These tools are designed to compromise mobile devices, gain elevated privileges, and systematically exfiltrate sensitive data, including keychain information and cryptocurrency wallet containers. The campaign specifically targets users of over 150 popular wallet applications, such as MetaMask, Coinbase, and Trust Wallet, aiming to drain funds under the guise of a legitimate investment opportunity.",
+    "how_it_happened": "- Initial Access: Victims are lured to the AuroraEx platform via invitation-only codes, then prompted to download malicious apps.\n- Android Exploitation: GhostBroker utilizes 133 exploit profiles, including the 'Dirty Frag' Linux kernel exploits, to gain root access.\n- Android Persistence: Once rooted, the malware enables accessibility services, screen capture, and device administrator privileges, while bypassing battery optimization.\n- Android Control: The malware uses a modified version of scrcpy to live-stream the screen and remotely interact with the device.\n- iOS Exploitation: DarkSwordBroker uses the DarkSword iOS exploit kit (CVE-2025-43520) and sandbox escape techniques to access keychain data and app containers.\n- Data Exfiltration: Both malware variants target credentials and data containers from over 150 cryptocurrency wallet apps.",
+    "why_it_happened": "- Root Cause: The campaign leverages sophisticated kernel-level exploits to bypass OS security boundaries, turning user devices into compromised nodes.\n- Actor Motive: Financial gain through 'pig butchering' investment fraud, now augmented by direct theft of crypto wallet assets.\n- Defensive Takeaway:\n- Avoid installing applications from non-official sources or platforms that force migration from web to app.\n- Maintain updated OS firmware to mitigate known kernel vulnerabilities.\n- Implement strict mobile device management (MDM) policies to restrict accessibility services and device administrator privileges.\n- Monitor for unauthorized screen sharing or remote control tools on mobile endpoints.",
+    "mermaid_flowchart": "flowchart TD\nA[\"Victim Access: AuroraEx Platform\"] --> B[\"App Download: Android or iOS\"]\nB --> C[\"Exploitation: Kernel Vulnerabilities\"]\nC --> D[\"Privilege Escalation: Root or Sandbox Escape\"]\nD --> E[\"Persistence: Accessibility and Admin Rights\"]\nE --> F[\"Exfiltration: Crypto Wallet Data\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"50\" y=\"80\" width=\"120\" height=\"60\" rx=\"5\" fill=\"#182033\" stroke=\"#5eead4\"/><text x=\"110\" y=\"115\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\">AuroraEx App</text><path d=\"M170 110 L210 110\" stroke=\"#e5e9f2\" stroke-width=\"2\" marker-end=\"url(#arrowhead)\"/><rect x=\"220\" y=\"80\" width=\"120\" height=\"60\" rx=\"5\" fill=\"#182033\" stroke=\"#f97316\"/><text x=\"280\" y=\"115\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\">Kernel Exploit</text><path d=\"M340 110 L380 110\" stroke=\"#e5e9f2\" stroke-width=\"2\" marker-end=\"url(#arrowhead)\"/><rect x=\"390\" y=\"80\" width=\"120\" height=\"60\" rx=\"5\" fill=\"#182033\" stroke=\"#ef4444\"/><text x=\"450\" y=\"115\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\">Data Theft</text><defs><marker id=\"arrowhead\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#e5e9f2\"/></marker></defs></svg>",
+    "verification_note": "Verified active malware campaign corroborated by Dark Reading and The Hacker News citing primary research from ESET.",
+    "sources": [
+      {
+        "title": "Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains",
+        "url": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains",
+        "source": "Dark Reading"
+      },
+      {
+        "title": "Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps",
+        "url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
+        "source": "The Hacker News"
+      }
+    ],
+    "created_at": "2026-12-21T23:56:28+00:00"
+  },
+  {
+    "date": "2026-12-22",
+    "filename": "2026-12-22-ivanti-cloud-itsm-suspended-following-credential-theft-and-m.html",
+    "headline": "Ivanti Cloud ITSM Suspended Following Credential Theft and Microsoft 365 Abuse",
+    "severity": "High",
+    "category": "Data Breach",
+    "one_line_summary": "Attackers exploited stolen integration credentials from Ivanti's cloud platform to perform unauthorized Microsoft 365 authentication and data access.",
+    "what_happened": "Ivanti suspended its cloud-hosted IT Service Management (ITSM) service following a security incident involving the theft of customer-shared integration credentials. Attackers accessed a database containing secrets used to link the ITSM platform with customer systems, such as email and directory services. These stolen credentials allowed unauthorized sign-ins to Microsoft 365 and Entra applications, bypassing standard user password and multi-factor authentication requirements. The incident, which began on December 17, prompted Ivanti to proactively shut down its cloud environments to contain the threat. While the company confirmed a limited number of customer environments were impacted, the full scope of data exfiltration remains under investigation. The service suspension remains in effect with no immediate restoration timeline provided.",
+    "how_it_happened": "- Attackers gained unauthorized access to a database containing integration secrets shared by customers with the Ivanti ITSM platform.\n- Using these stolen application secrets, threat actors performed successful authentication against Microsoft Entra applications linked to Ivanti integrations.\n- Because these integrations operate as applications, the attackers bypassed user-level multi-factor authentication (MFA) and password requirements.\n- Once authenticated, the attackers utilized Microsoft Graph API requests to query directory information and access resources based on the permissions assigned to the compromised integrations.\n- Suspicious activity originated from IP addresses in Hong Kong, China, and Singapore, with subsequent attempts to access sensitive resources like Mail.ReadWrite and Directory.Read.All.",
+    "why_it_happened": "- The root cause stems from the exposure of high-privilege integration credentials stored within the Ivanti ITSM cloud environment.\n- These integrations often hold broad permissions (e.g., Mail.ReadWrite, Directory.Read.All), providing attackers with significant lateral movement and data access capabilities once compromised.\n- Defensive takeaways include the principle of least privilege: organizations must audit and restrict application permissions to the absolute minimum required for functionality.\n- Regular rotation of API keys, service account credentials, and application secrets is critical to mitigating the impact of potential credential theft.\n- Organizations should implement robust monitoring for unusual Microsoft Graph API activity and geofencing to block traffic from regions inconsistent with legitimate business operations.",
+    "mermaid_flowchart": "flowchart TD\nA[\"Database Compromise\"] --> B[\"Integration Secret Theft\"]\nB --> C[\"Unauthorized Entra Sign-in\"]\nC --> D[\"Microsoft Graph API Query\"]\nD --> E[\"Data Access and Exfiltration\"]\nE --> F[\"Service Suspension\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"50\" y=\"80\" width=\"120\" height=\"60\" fill=\"#ef4444\" rx=\"5\"/><text x=\"110\" y=\"115\" fill=\"#e5e9f2\" text-anchor=\"middle\" font-size=\"12\">Attacker</text><rect x=\"240\" y=\"80\" width=\"120\" height=\"60\" fill=\"#f97316\" rx=\"5\"/><text x=\"300\" y=\"115\" fill=\"#e5e9f2\" text-anchor=\"middle\" font-size=\"12\">Ivanti DB</text><rect x=\"430\" y=\"80\" width=\"120\" height=\"60\" fill=\"#5eead4\" rx=\"5\"/><text x=\"490\" y=\"115\" fill=\"#182033\" text-anchor=\"middle\" font-size=\"12\">M365/Entra</text><path d=\"M170 110 L230 110\" stroke=\"#e5e9f2\" stroke-width=\"2\" marker-end=\"url(#arrowhead)\"/><path d=\"M360 110 L420 110\" stroke=\"#e5e9f2\" stroke-width=\"2\" marker-end=\"url(#arrowhead)\"/><defs><marker id=\"arrowhead\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#e5e9f2\"/></marker></defs></svg>",
+    "verification_note": "Verified breach and active credential abuse confirmed by an official Ivanti customer advisory and partner Nomios UK as reported by The Hacker News.",
+    "sources": [
+      {
+        "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+        "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+        "source": "The Hacker News"
+      }
+    ],
+    "created_at": "2026-12-22T00:06:23+00:00"
   }
 ]

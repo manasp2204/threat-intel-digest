@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuroraEx Scam Deploys GhostBroker and DarkSwordBroker Malware to Target Crypto Wallets | Threat Intel Digest</title>
+<meta name="description" content="The AuroraEx investment scam is distributing sophisticated Android and iOS malware to root devices and exfiltrate data from over 150 cryptocurrency wallet applications.">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--border:#232d45;--text:#e5e9f2;--muted:#93a0ba;--accent:#5eead4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.site-header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b0f17}
+.badge.Critical{background:#ef4444}
+.badge.High{background:#f97316}
+.badge.Medium{background:#eab308}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--border);color:var(--muted);background:var(--panel2)}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center}
+
+.back{display:inline-block;margin-bottom:16px;font-size:14px}
+h1.title{font-size:1.9rem;line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lede{font-size:1.1rem;color:var(--muted);margin:6px 0 20px}
+.figure{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:10px;margin:18px 0}
+.figure svg{display:block;width:100%;height:auto}
+section.block{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 20px 14px;margin:16px 0}
+section.block h2{font-size:1.15rem;margin:14px 0 6px}
+section.block p{margin:.5em 0}
+section.block ul{margin:.5em 0;padding-left:22px}
+.diagram{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0;overflow-x:auto}
+.diagram h2{font-size:1.15rem;margin:0 0 10px}
+pre.mermaid{margin:0;text-align:center;background:transparent;color:var(--text)}
+pre.mermaid-failed{text-align:left;white-space:pre-wrap;font-size:13px;color:var(--muted)}
+.sources li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Back to archive</a>
+  <div class="meta">
+    <span class="badge Critical">Critical</span>
+    <span class="tag">Malware Campaign</span>
+    <span class="muted">2026-12-22</span>
+  </div>
+  <h1 class="title">AuroraEx Scam Deploys GhostBroker and DarkSwordBroker Malware to Target Crypto Wallets</h1>
+  <p class="lede">The AuroraEx investment scam is distributing sophisticated Android and iOS malware to root devices and exfiltrate data from over 150 cryptocurrency wallet applications.</p>
+
+  <div class="figure" role="img" aria-label="Visual memory anchor"><svg viewBox="0 0 600 220"><rect width="600" height="220" fill="#121826"/><rect x="50" y="80" width="120" height="60" rx="5" fill="#182033" stroke="#5eead4"/><text x="110" y="115" fill="#e5e9f2" font-size="12" text-anchor="middle">AuroraEx App</text><path d="M170 110 L210 110" stroke="#e5e9f2" stroke-width="2" marker-end="url(#arrowhead)"/><rect x="220" y="80" width="120" height="60" rx="5" fill="#182033" stroke="#f97316"/><text x="280" y="115" fill="#e5e9f2" font-size="12" text-anchor="middle">Kernel Exploit</text><path d="M340 110 L380 110" stroke="#e5e9f2" stroke-width="2" marker-end="url(#arrowhead)"/><rect x="390" y="80" width="120" height="60" rx="5" fill="#182033" stroke="#ef4444"/><text x="450" y="115" fill="#e5e9f2" font-size="12" text-anchor="middle">Data Theft</text><defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e5e9f2"/></marker></defs></svg></div>
+
+  <section class="block"><h2>&#128269; What happened</h2><p>The AuroraEx investment platform, operational since May 2025, has evolved from a web-based cryptocurrency scam into a mobile malware distribution vector. In October 2026, operators forced users to migrate from the web platform to native mobile applications, citing security concerns. This transition facilitates the deployment of two distinct malware families: GhostBroker for Android and DarkSwordBroker for iOS. These tools are designed to compromise mobile devices, gain elevated privileges, and systematically exfiltrate sensitive data, including keychain information and cryptocurrency wallet containers. The campaign specifically targets users of over 150 popular wallet applications, such as MetaMask, Coinbase, and Trust Wallet, aiming to drain funds under the guise of a legitimate investment opportunity.</p></section>
+  <section class="block"><h2>&#9881;&#65039; How it happened</h2><ul><li>Initial Access: Victims are lured to the AuroraEx platform via invitation-only codes, then prompted to download malicious apps.</li><li>Android Exploitation: GhostBroker utilizes 133 exploit profiles, including the &#x27;Dirty Frag&#x27; Linux kernel exploits, to gain root access.</li><li>Android Persistence: Once rooted, the malware enables accessibility services, screen capture, and device administrator privileges, while bypassing battery optimization.</li><li>Android Control: The malware uses a modified version of scrcpy to live-stream the screen and remotely interact with the device.</li><li>iOS Exploitation: DarkSwordBroker uses the DarkSword iOS exploit kit (CVE-2025-43520) and sandbox escape techniques to access keychain data and app containers.</li><li>Data Exfiltration: Both malware variants target credentials and data containers from over 150 cryptocurrency wallet apps.</li></ul></section>
+
+  <div class="diagram">
+    <h2>&#129504; Attack chain</h2>
+    <pre class="mermaid">flowchart TD
+A[&quot;Victim Access: AuroraEx Platform&quot;] --&gt; B[&quot;App Download: Android or iOS&quot;]
+B --&gt; C[&quot;Exploitation: Kernel Vulnerabilities&quot;]
+C --&gt; D[&quot;Privilege Escalation: Root or Sandbox Escape&quot;]
+D --&gt; E[&quot;Persistence: Accessibility and Admin Rights&quot;]
+E --&gt; F[&quot;Exfiltration: Crypto Wallet Data&quot;]</pre>
+  </div>
+
+  <section class="block"><h2>&#10067; Why it happened</h2><ul><li>Root Cause: The campaign leverages sophisticated kernel-level exploits to bypass OS security boundaries, turning user devices into compromised nodes.</li><li>Actor Motive: Financial gain through &#x27;pig butchering&#x27; investment fraud, now augmented by direct theft of crypto wallet assets.</li><li>Defensive Takeaway:</li><li>Avoid installing applications from non-official sources or platforms that force migration from web to app.</li><li>Maintain updated OS firmware to mitigate known kernel vulnerabilities.</li><li>Implement strict mobile device management (MDM) policies to restrict accessibility services and device administrator privileges.</li><li>Monitor for unauthorized screen sharing or remote control tools on mobile endpoints.</li></ul></section>
+
+  <section class="block sources">
+    <h2>&#128279; Verified sources</h2>
+    <p class="muted"><strong>Cross-source verification:</strong> Verified active malware campaign corroborated by Dark Reading and The Hacker News citing primary research from ESET.</p>
+    <ul><li><a href="https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains" target="_blank" rel="noopener noreferrer">Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains</a> <span class="muted">&mdash; Dark Reading</span></li><li><a href="https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html" target="_blank" rel="noopener noreferrer">Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps</a> <span class="muted">&mdash; The Hacker News</span></li></ul>
+  </section>
+  <footer>AI-generated analysis. Verify details against the original sources above.</footer>
+</div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict',suppressErrorRendering:true,flowchart:{htmlLabels:true,curve:'basis'}});
+const el=document.querySelector('pre.mermaid');
+if(el){
+  const code=el.textContent;
+  try{ await mermaid.run({nodes:[el]}); }
+  catch(e){
+    console.error('Mermaid render failed',e);
+    el.removeAttribute('data-processed');
+    el.className='mermaid-failed';
+    el.textContent=code;
+  }
+}
+</script>
+</body>
+</html>
