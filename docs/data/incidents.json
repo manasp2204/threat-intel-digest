@@ -404,5 +404,47 @@
       }
     ],
     "created_at": "2026-12-22T22:43:24+00:00"
+  },
+  {
+    "date": "2026-12-24",
+    "filename": "2026-12-24-cisa-adds-four-actively-exploited-flaws-in-movable-type-and.html",
+    "headline": "CISA Adds Four Actively Exploited Flaws in Movable Type and Quantum CatDV to KEV Catalog",
+    "severity": "High",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "CISA has added four vulnerabilities affecting Six Apart Movable Type and Quantum CatDV Server to its KEV Catalog following evidence of active exploitation.",
+    "what_happened": "CISA added four security flaws to its Known Exploited Vulnerabilities (KEV) Catalog after confirming evidence of active exploitation in the wild. The additions impact two main enterprise software products: Six Apart Movable Type and Quantum CatDV Server. Under Binding Operational Directive (BOD) 26-04, Federal Civilian Executive Branch (FCEB) agencies must prioritize remediation for these vulnerabilities on internet-facing assets and conduct forensic triage to verify whether systems were compromised prior to patching.",
+    "how_it_happened": "- Remote attackers target publicly accessible web interfaces of Six Apart Movable Type and Quantum CatDV Server.\n- CVE-2026-125615 allows unauthenticated remote attackers to execute arbitrary OS commands on Movable Type via specially crafted HTTP requests to mt-wizard.cgi.\n- CVE-2026-144980 affects Six Apart Movable Type through an observable discrepancy vulnerability.\n- CVE-2026-156441 allows unauthenticated remote attackers to bypass authentication on Quantum CatDV Server and create administrative accounts.\n- CVE-2026-156442 allows highly privileged authenticated users to execute SQL injection attacks over the network on Quantum CatDV Server, impacting confidentiality and integrity.",
+    "why_it_happened": "The vulnerabilities stem from software design flaws including missing authentication checks, improper neutralization of OS command characters, and unvalidated SQL input. Malicious actors exploit these weaknesses because exposed web and management assets often yield instant elevated access or arbitrary command execution. Defensive takeaways:\n- Immediately audit and patch internet-facing installations of Movable Type and Quantum CatDV.\n- Enforce strict authentication boundaries and input sanitization on web management endpoints.\n- Perform mandatory forensic checks prior to applying patches to detect potential pre-patch persistence.",
+    "mermaid_flowchart": "flowchart TD\n  A[\"Target Discovery: Public Assets\"] --> B[\"Exploit CVE-2026-156441: Missing Auth\"]\n  B --> C[\"Create Admin Account on CatDV\"]\n  C --> D[\"Exploit CVE-2026-156442: SQL Injection\"]\n  A --> E[\"Exploit CVE-2026-125615: mt-wizard.cgi\"]\n  E --> F[\"Execute Arbitrary OS Commands\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"30\" y=\"80\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"90\" y=\"115\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\">Attacker</text><path d=\"M 150 110 L 210 110\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"210\" y=\"50\" width=\"160\" height=\"50\" rx=\"6\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"290\" y=\"72\" fill=\"#e5e9f2\" font-size=\"10\" text-anchor=\"middle\">CVE-2026-125615</text><text x=\"290\" y=\"88\" fill=\"#5eead4\" font-size=\"9\" text-anchor=\"middle\">mt-wizard.cgi RCE</text><rect x=\"210\" y=\"120\" width=\"160\" height=\"50\" rx=\"6\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"290\" y=\"142\" fill=\"#e5e9f2\" font-size=\"10\" text-anchor=\"middle\">CVE-2026-156441</text><text x=\"290\" y=\"158\" fill=\"#5eead4\" font-size=\"9\" text-anchor=\"middle\">Bypass Auth / Add Admin</text><path d=\"M 370 75 L 430 110\" stroke=\"#f97316\" stroke-width=\"2\"/><path d=\"M 370 145 L 430 110\" stroke=\"#f97316\" stroke-width=\"2\"/><rect x=\"430\" y=\"80\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"500\" y=\"107\" fill=\"#e5e9f2\" font-size=\"11\" text-anchor=\"middle\">System Compromise</text><text x=\"500\" y=\"123\" fill=\"#ef4444\" font-size=\"9\" text-anchor=\"middle\">KEV Remediation</text></svg>",
+    "verification_note": "CISA officially added these vulnerabilities to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation.",
+    "sources": [
+      {
+        "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "source": "CISA Advisories"
+      },
+      {
+        "title": "CVE-2026-156442: Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability (Quantum CatDV)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-156441: Quantum CatDV Server Missing Authentication for Critical Function Vulnerability (Quantum CatDV)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-125615: Six Apart Movable Type OS Command Injection Vulnerability (Six Apart Movable Type)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-144980: Six Apart Movable Type Observable Discrepancy Vulnerability (Six Apart Movable Type)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-23T22:23:20+00:00"
   }
 ]
