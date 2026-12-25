@@ -561,5 +561,32 @@
       }
     ],
     "created_at": "2026-12-24T22:33:11+00:00"
+  },
+  {
+    "date": "2026-12-26",
+    "filename": "2026-12-26-year-old-backdoor-discovered-in-linux-anacron-utility-enable.html",
+    "headline": "Year-Old Backdoor Discovered in Linux Anacron Utility Enabled Local Root Escalation",
+    "severity": "High",
+    "category": "Supply Chain",
+    "one_line_summary": "Google researchers uncovered a hidden backdoor in Debian and Ubuntu Anacron packages that allows local privilege escalation to root.",
+    "what_happened": "Google security researchers discovered a year-old backdoor embedded within official Linux Anacron package releases (versions 2.3-46 through 2.3-53). The malicious code was originally committed in December 2025 by a contributor named Henri P under the guise of adding job script hash verification and logging enhancements.\n\nThe affected packages were distributed across Debian unstable, testing, and experimental branches, as well as downstream releases including Ubuntu 26.10 and Kali Linux. Debian's stable release (Debian 13) remained unaffected. The flaw, tracked as CVE-2026-159651 with a CVSS score of 7.0, permits a local attacker with unprivileged system access to execute arbitrary commands with root privileges if they possess the specific preselected payload matching an embedded SHA-256 hash. Debian and Canonical patched the issue in late December 2026 by reverting the malicious commit in version 2.3-53.1.",
+    "how_it_happened": "- Initial Access: A backdoor was introduced into the Anacron source repository via commit in December 2025 (Supply Chain Compromise, T1195.001).\n- Detection Trigger: When Anacron runs, modified functions in readtab.c scan the /tmp directory for a 4KB file matching the pattern /tmp/anacron-XXXXXXX.\n- Hash Verification: The code extracts a Base64-encoded string concealed inside an error message in env_hash_line, decoding it to retrieve a SHA-256 hash (d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d).\n- Payload Match: Anacron computes the SHA-256 hash of the 4KB temporary file and compares it against the extracted hardcoded hash.\n- Privilege Escalation: If the hashes match, modified functions in main.c and launch_job hijack Anacron's mailer functionality to execute the file contents as a root command (Privilege Escalation, T1068 / CVE-2026-159651).",
+    "why_it_happened": "Root Cause and Key Takeaways:\n- Insufficient Code Audit: Malicious changes slipped into trusted upstream Linux package repositories disguised as legitimate features and bug fixes without thorough peer review.\n- Concealed Logic: The backdoor intentionally obfuscated malicious intent across multiple core source files (readtab.c, main.c) and hid cryptographic hashes inside standard error string definitions.\n- Defensive Takeaways:\n- Implement rigorous code review and multi-party sign-offs for commits touching core system utilities and administrative daemons.\n- Restrict permissions on world-writable directories such as /tmp to prevent unprivileged file placement from triggering hidden execution paths.\n- Audit installed package versions across rolling and non-LTS distribution branches for unverified upstream changes.\n- Deploy endpoint monitoring to detect unauthorized process execution originating from scheduled task daemons and mailer components.",
+    "mermaid_flowchart": "flowchart TD\n    A[\"Supply Chain: Malicious Commit Added\"] --> B[\"System Check: Scan tmp for Anacron File\"]\n    B --> C[\"Hash Extraction: Base64 Error String Decoded\"]\n    C --> D[\"Validation: SHA-256 Hash Comparison\"]\n    D --> E[\"Execution: Payload Run via Root Mailer\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"30\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"100\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\" font-family=\"sans-serif\">Malicious Commit</text><text x=\"100\" y=\"125\" fill=\"#5eead4\" font-size=\"10\" text-anchor=\"middle\" font-family=\"sans-serif\">Anacron 2.3-46</text><path d=\"M 170 110 L 220 110\" stroke=\"#5eead4\" stroke-width=\"2\"/><rect x=\"220\" y=\"70\" width=\"150\" height=\"80\" rx=\"8\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"295\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\" font-family=\"sans-serif\">/tmp File Trigger</text><text x=\"295\" y=\"125\" fill=\"#f97316\" font-size=\"10\" text-anchor=\"middle\" font-family=\"sans-serif\">4KB SHA256 Match</text><path d=\"M 370 110 L 420 110\" stroke=\"#f97316\" stroke-width=\"2\"/><rect x=\"420\" y=\"70\" width=\"150\" height=\"80\" rx=\"8\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"495\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\" font-family=\"sans-serif\">Root Privilege Escalation</text><text x=\"495\" y=\"125\" fill=\"#ef4444\" font-size=\"10\" text-anchor=\"middle\" font-family=\"sans-serif\">Mailer Execution</text></svg>",
+    "verification_note": "Google security researchers discovered a malicious backdoor hidden within official Linux Anacron packages.",
+    "sources": [
+      {
+        "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+        "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+        "source": "BleepingComputer"
+      },
+      {
+        "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+        "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+        "source": "The Hacker News"
+      }
+    ],
+    "created_at": "2026-12-25T22:24:42+00:00"
   }
 ]
