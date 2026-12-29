@@ -811,5 +811,101 @@
       }
     ],
     "created_at": "2026-12-29T01:38:37+00:00"
+  },
+  {
+    "date": "2026-12-30",
+    "filename": "2026-12-30-cisa-adds-four-actively-exploited-flaws-in-glpi-carel-and-va.html",
+    "headline": "CISA Adds Four Actively Exploited Flaws in GLPI, CAREL, and Validator Nu to KEV",
+    "severity": "Critical",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "CISA added four actively exploited flaws across GLPI, pluginsGLPI, CAREL boss Supervisors, and Validator Nu.Validator to its KEV Catalog under BOD 26-04.",
+    "what_happened": "On December 29, 2026, CISA added four actively exploited vulnerabilities to its Known Exploited Vulnerabilities Catalog affecting Teclib GLPI, pluginsGLPI GenericObject, CAREL boss Supervisors, and Validator Nu.Validator. These flaws pose significant risks to Federal Civilian Executive Branch agencies and broader organizations operating exposed web applications or supervisor interfaces. Active exploitation enables attackers to steal administrator session credentials, leverage weak authentication, or achieve arbitrary code and command execution. Under Binding Operational Directive 26-04, federal agencies must prioritize rapid remediation on publicly exposed assets and perform forensic triage for prior compromise.",
+    "how_it_happened": "- CVE-2020-15175 (Teclib GLPI): Unauthenticated remote attackers submit crafted parameters to pluginimage.send.php to delete the files directory .htaccess protection, exposing logs, user sessions, and administrator session credentials. - CVE-2026-52728 (pluginsGLPI GenericObject): Attackers chain a separate authorization weakness with object-type name handling flaws to inject PHP code into generated locale files, achieving unauthenticated remote code execution. - CVE-2026-161211 (Validator Nu.Validator): Unauthenticated remote attackers supply a malicious schema to the checker web service to trigger arbitrary command execution. - CVE-2026-149358 (CAREL boss Supervisors): Threat actors exploit weak credentials to gain unauthorized system access.",
+    "why_it_happened": "- Root causes include improper code generation controls in Validator Nu.Validator and pluginsGLPI, removable directory protections in Teclib GLPI, and weak credentials in CAREL boss Supervisors. - Threat actors consistently target internet-facing web and supervisor services lacking strict input validation, authorization enforcement, and strong credential hygiene. - Apply vendor mitigations promptly in accordance with BOD 26-04, assess internet exposure, and discontinue product use if mitigations are unavailable. - Execute CISA Forensics Triage Requirements to determine whether systems were compromised before patches were applied.",
+    "mermaid_flowchart": "flowchart TD\nA[\"Initial Access\"] --> B[\"Execution\"] --> C[\"Persistence\"] --> D[\"Impact\"]",
+    "svg_illustration": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><defs><marker id=\"arrow\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#5eead4\"/></marker></defs><rect x=\"25\" y=\"75\" width=\"120\" height=\"70\" rx=\"8\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"85\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">Remote Attacker</text><text x=\"85\" y=\"125\" fill=\"#ef4444\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Crafted Input</text><line x1=\"145\" y1=\"110\" x2=\"210\" y2=\"110\" stroke=\"#5eead4\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"215\" y=\"30\" width=\"165\" height=\"65\" rx=\"8\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"297\" y=\"58\" fill=\"#e5e9f2\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\">GLPI and CAREL</text><text x=\"297\" y=\"76\" fill=\"#f97316\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">File and Auth Exposure</text><rect x=\"215\" y=\"125\" width=\"165\" height=\"65\" rx=\"8\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"297\" y=\"153\" fill=\"#e5e9f2\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\">pluginsGLPI and Nu</text><text x=\"297\" y=\"171\" fill=\"#f97316\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">Code Gen Injection</text><line x1=\"380\" y1=\"62\" x2=\"445\" y2=\"95\" stroke=\"#5eead4\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><line x1=\"380\" y1=\"157\" x2=\"445\" y2=\"125\" stroke=\"#5eead4\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"450\" y=\"75\" width=\"125\" height=\"70\" rx=\"8\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"512\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">Server Control</text><text x=\"512\" y=\"125\" fill=\"#5eead4\" font-size=\"10\" font-family=\"sans-serif\" text-anchor=\"middle\">RCE and Session Theft</text></svg>",
+    "verification_note": "Confirmed by authoritative CISA Advisories and CISA KEV catalog entries.",
+    "sources": [
+      {
+        "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "source": "CISA Advisories"
+      },
+      {
+        "title": "CVE-2026-161211: Validator Nu.Validator Improper Control of Generation of Code Vulnerability (Validator Nu.Validator)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-52728: pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability (pluginsGLPI GenericObject)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2020-15175: Teclib GLPI Files or Directories Accessible to External Parties Vulnerability (GLPI Project / Teclib GLPI)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-149358: CAREL boss Supervisors Use of Weak Credentials Vulnerability (CAREL boss Supervisors)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-29T22:59:37+00:00"
+  },
+  {
+    "date": "2026-12-30",
+    "filename": "2026-12-30-papercut-ng-and-mf-zero-day-flaws-chained-for-remote-code-ex.html",
+    "headline": "PaperCut NG and MF Zero-Day Flaws Chained for Remote Code Execution",
+    "severity": "Critical",
+    "category": "Zero-Day Exploit",
+    "one_line_summary": "Attackers chained up to four zero-day vulnerabilities in internet-facing PaperCut NG and MF servers to achieve remote code execution, prompting emergency patches.",
+    "what_happened": "PaperCut released emergency security updates (versions 26.0.8 and 25.0.15) for its PaperCut NG and MF print management software after a small number of targeted, AI-assisted zero-day attacks hit public-facing servers. Attackers chained up to four vulnerabilities in multi-step intrusions to achieve remote code execution. The updates address seven flaws in total, including two rated critical (CVSS 4.0 score 9.2). All previous versions of PaperCut NG and MF across Windows, Linux, and macOS are affected, while PaperCut Hive, Pocket, Mobility Print, and Print Deploy are unaffected. Customers running versions 24.x and earlier receive no fixes and must upgrade to a supported 25.x or 26.x release. PaperCut has not disclosed the attackers' identity or the exact number of targeted organizations.",
+    "how_it_happened": "- Initial access targeted internet-facing PaperCut NG and MF servers, with attackers chaining up to four of seven disclosed flaws. - CVE-2026-160619 (CVSS 9.2) enables unauthenticated remote code execution via Java deserialization of untrusted data in MF device integrations when a crafted file is placed in a sensitive location. - CVE-2026-160620 (CVSS 9.2) allows privilege escalation via improper Unicode handling, where a registered username normalizes to an administrator's name. - CVE-2026-150054 (CVSS 6.3) permits authorization bypass and unauthorized account creation via weak Release Station authentication tokens. - CVE-2026-160616 (CVSS 7.1) and CVE-2026-160617 (CVSS 7.1) allow unauthorized modification and exposure of sensitive configuration settings via API. - CVE-2026-160618 (CVSS 5.9) and CVE-2026-160621 (CVSS 7.5) enable arbitrary file writes via scan-to-folder and code execution via card number conversion scripts. - Post-exploitation indicators include rogue accounts, unexpected JAR files, unauthorized scan actions, configuration changes, and outbound connections.",
+    "why_it_happened": "- Root causes include untrusted Java deserialization, improper Unicode username normalization, weak authentication token generation, and insufficient API and scan-destination restrictions. - Exposing PaperCut management interfaces directly to the internet allowed attackers to reach and chain these flaws. - Immediately upgrade to PaperCut 26.0.8 or 25.0.15; sites on 24.x or earlier must migrate to 26.0.8. - Block inbound internet access to PaperCut servers, including through reverse proxies, and restrict internal access to trusted users and devices. - Hunt for indicators of compromise such as rogue accounts, unexpected JAR files, and unauthorized scan actions; if compromised, wipe and rebuild the Application Server from a clean backup.",
+    "mermaid_flowchart": "flowchart TD\nA[\"Initial Access\"] --> B[\"Execution\"] --> C[\"Persistence\"] --> D[\"Impact\"]",
+    "svg_illustration": "<svg viewBox='0 0 600 220' xmlns='http://www.w3.org/2000/svg'><rect width='600' height='220' fill='#121826'/><text x='300' y='28' fill='#e5e9f2' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle'>PaperCut NG and MF Multi-Flaw RCE Chain</text><rect x='20' y='65' width='115' height='80' rx='6' fill='#182033' stroke='#ef4444' stroke-width='2'/><text x='77' y='100' fill='#e5e9f2' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Exposed Server</text><text x='77' y='118' fill='#ef4444' font-family='sans-serif' font-size='11' text-anchor='middle'>NG and MF</text><line x1='135' y1='105' x2='160' y2='105' stroke='#5eead4' stroke-width='2'/><polygon points='160,100 168,105 160,110' fill='#5eead4'/><rect x='168' y='65' width='115' height='80' rx='6' fill='#182033' stroke='#f97316' stroke-width='2'/><text x='225' y='100' fill='#e5e9f2' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Auth and PrivEsc</text><text x='225' y='118' fill='#f97316' font-family='sans-serif' font-size='11' text-anchor='middle'>Unicode / Token</text><line x1='283' y1='105' x2='308' y2='105' stroke='#5eead4' stroke-width='2'/><polygon points='308,100 316,105 308,110' fill='#5eead4'/><rect x='316' y='65' width='115' height='80' rx='6' fill='#182033' stroke='#f97316' stroke-width='2'/><text x='373' y='100' fill='#e5e9f2' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>File and Config</text><text x='373' y='118' fill='#f97316' font-family='sans-serif' font-size='11' text-anchor='middle'>API / Scan Write</text><line x1='431' y1='105' x2='456' y2='105' stroke='#5eead4' stroke-width='2'/><polygon points='456,100 464,105 456,110' fill='#5eead4'/><rect x='464' y='65' width='116' height='80' rx='6' fill='#182033' stroke='#5eead4' stroke-width='2'/><text x='522' y='100' fill='#e5e9f2' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Deserialization</text><text x='522' y='118' fill='#5eead4' font-family='sans-serif' font-size='11' text-anchor='middle'>System RCE</text><text x='300' y='185' fill='#e5e9f2' font-family='sans-serif' font-size='11' text-anchor='middle'>Up to 4 flaws chained (CVE-2026-160619, CVE-2026-160620)</text></svg>",
+    "verification_note": "Confirmed by PaperCut's security advisory and corroborated by both BleepingComputer and The Hacker News.",
+    "sources": [
+      {
+        "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+        "source": "BleepingComputer"
+      },
+      {
+        "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+        "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+        "source": "The Hacker News"
+      }
+    ],
+    "created_at": "2026-12-29T23:03:12+00:00"
+  },
+  {
+    "date": "2026-12-30",
+    "filename": "2026-12-30-active-exploitation-of-critical-bytedance-ui-tars-flaw-cve-2.html",
+    "headline": "Active Exploitation of Critical ByteDance UI-TARS Flaw CVE-2026-81735",
+    "severity": "Critical",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "Hackers are actively exploiting CVE-2026-81735, a CVSS 10.0 RCE flaw in ByteDance's archived UI-TARS AI agent, which remains unpatched in npm packages.",
+    "what_happened": "Threat actors are actively exploiting CVE-2026-81735, a maximum-severity (CVSS 10.0) remote code execution vulnerability in ByteDance's open-source UI-TARS AI agent project. Pluto Security reported the flaw in June 2026. Although ByteDance patched the source code on GitHub on July 1, 2026, it never published the fix to npm and archived the repository on November 9, 2026. Consequently, the latest npm release (version 1.2.4) remains vulnerable, accumulating over 24,000 combined downloads of the command and filesystem servers between August and December 2026. On December 26, 2026, VulnCheck added CVE-2026-81735 to its Known Exploited Vulnerabilities (KEV) catalog after detecting exploitation attempts against its canary network.",
+    "how_it_happened": "- Initial Access: When launched in HTTP mode, UI-TARS Model Context Protocol (MCP) servers inadvertently bind to all network interfaces instead of localhost, despite documentation stating otherwise. - Execution (CVE-2026-81735): Because the exposed MCP servers lack authentication, remote attackers can invoke tools like run_command or run_script to execute arbitrary shell commands with the server user's privileges, or read and write files via the filesystem server. - Lateral Movement (GHSA-h392-jwjc-v348): A second unpatched DNS rebinding flaw (CVSS 9.6) caused by missing HTTP Host header validation allows malicious webpages on the same private network or malicious browser extensions to execute commands on localhost-bound MCP servers, enabling lateral movement from a compromised server to a developer's laptop.",
+    "why_it_happened": "The incident stems from insecure default configurations—specifically binding to all interfaces without authentication or Host header validation—compounded by incomplete patch management. ByteDance fixed the GitHub source code under version 1.2.4 without updating the identically numbered npm packages, creating version confusion before archiving the project. - Switch affected MCP servers to stdio mode, or remove and isolate them entirely. - Investigate potentially exposed systems for unauthorized activity or unexpected child processes. - Rotate all accessible SSH keys, cloud credentials, and authentication tokens.",
+    "mermaid_flowchart": "flowchart TD\nA[\"Initial Access\"] --> B[\"Execution\"] --> C[\"Persistence\"] --> D[\"Impact\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"25\" y=\"75\" width=\"120\" height=\"70\" rx=\"8\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"85\" y=\"105\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"13\" text-anchor=\"middle\">Attacker</text><text x=\"85\" y=\"125\" fill=\"#ef4444\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">No Auth Needed</text><line x1=\"145\" y1=\"110\" x2=\"215\" y2=\"110\" stroke=\"#ef4444\" stroke-width=\"2\"/><polygon points=\"215,105 225,110 215,115\" fill=\"#ef4444\"/><rect x=\"225\" y=\"65\" width=\"150\" height=\"90\" rx=\"8\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"300\" y=\"95\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"13\" text-anchor=\"middle\">UI-TARS MCP</text><text x=\"300\" y=\"115\" fill=\"#f97316\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">CVE-2026-81735</text><text x=\"300\" y=\"135\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">0.0.0.0 HTTP Mode</text><line x1=\"375\" y1=\"110\" x2=\"445\" y2=\"110\" stroke=\"#5eead4\" stroke-width=\"2\"/><polygon points=\"445,105 455,110 445,115\" fill=\"#5eead4\"/><rect x=\"455\" y=\"75\" width=\"120\" height=\"70\" rx=\"8\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"515\" y=\"105\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"13\" text-anchor=\"middle\">RCE &amp; Lateral</text><text x=\"515\" y=\"125\" fill=\"#5eead4\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">DNS Rebinding</text></svg>",
+    "verification_note": "Active exploitation of CVE-2026-81735 is corroborated by BleepingComputer, The Hacker News, and Pluto Security.",
+    "sources": [
+      {
+        "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+        "source": "BleepingComputer"
+      },
+      {
+        "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+        "source": "The Hacker News"
+      }
+    ],
+    "created_at": "2026-12-29T23:07:52+00:00"
   }
 ]

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperCut NG and MF Zero-Day Flaws Chained for Remote Code Execution | Threat Intel Digest</title>
+<meta name="description" content="Attackers chained up to four zero-day vulnerabilities in internet-facing PaperCut NG and MF servers to achieve remote code execution, prompting emergency patches.">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--border:#232d45;--text:#e5e9f2;--muted:#93a0ba;--accent:#5eead4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.site-header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b0f17}
+.badge.Critical{background:#ef4444}
+.badge.High{background:#f97316}
+.badge.Medium{background:#eab308}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--border);color:var(--muted);background:var(--panel2)}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center}
+
+.back{display:inline-block;margin-bottom:16px;font-size:14px}
+h1.title{font-size:1.9rem;line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lede{font-size:1.1rem;color:var(--muted);margin:6px 0 20px}
+.figure{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:10px;margin:18px 0}
+.figure svg{display:block;width:100%;height:auto}
+section.block{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 20px 14px;margin:16px 0}
+section.block h2{font-size:1.15rem;margin:14px 0 6px}
+section.block p{margin:.5em 0}
+section.block ul{margin:.5em 0;padding-left:22px}
+.diagram{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0;overflow-x:auto}
+.diagram h2{font-size:1.15rem;margin:0 0 10px}
+pre.mermaid{margin:0;text-align:center;background:transparent;color:var(--text)}
+pre.mermaid-failed{text-align:left;white-space:pre-wrap;font-size:13px;color:var(--muted)}
+.sources li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Back to archive</a>
+  <div class="meta">
+    <span class="badge Critical">Critical</span>
+    <span class="tag">Zero-Day Exploit</span>
+    <span class="muted">2026-12-30</span>
+  </div>
+  <h1 class="title">PaperCut NG and MF Zero-Day Flaws Chained for Remote Code Execution</h1>
+  <p class="lede">Attackers chained up to four zero-day vulnerabilities in internet-facing PaperCut NG and MF servers to achieve remote code execution, prompting emergency patches.</p>
+
+  <div class="figure" role="img" aria-label="Visual memory anchor"><svg viewBox='0 0 600 220' xmlns='http://www.w3.org/2000/svg'><rect width='600' height='220' fill='#121826'/><text x='300' y='28' fill='#e5e9f2' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle'>PaperCut NG and MF Multi-Flaw RCE Chain</text><rect x='20' y='65' width='115' height='80' rx='6' fill='#182033' stroke='#ef4444' stroke-width='2'/><text x='77' y='100' fill='#e5e9f2' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Exposed Server</text><text x='77' y='118' fill='#ef4444' font-family='sans-serif' font-size='11' text-anchor='middle'>NG and MF</text><line x1='135' y1='105' x2='160' y2='105' stroke='#5eead4' stroke-width='2'/><polygon points='160,100 168,105 160,110' fill='#5eead4'/><rect x='168' y='65' width='115' height='80' rx='6' fill='#182033' stroke='#f97316' stroke-width='2'/><text x='225' y='100' fill='#e5e9f2' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Auth and PrivEsc</text><text x='225' y='118' fill='#f97316' font-family='sans-serif' font-size='11' text-anchor='middle'>Unicode / Token</text><line x1='283' y1='105' x2='308' y2='105' stroke='#5eead4' stroke-width='2'/><polygon points='308,100 316,105 308,110' fill='#5eead4'/><rect x='316' y='65' width='115' height='80' rx='6' fill='#182033' stroke='#f97316' stroke-width='2'/><text x='373' y='100' fill='#e5e9f2' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>File and Config</text><text x='373' y='118' fill='#f97316' font-family='sans-serif' font-size='11' text-anchor='middle'>API / Scan Write</text><line x1='431' y1='105' x2='456' y2='105' stroke='#5eead4' stroke-width='2'/><polygon points='456,100 464,105 456,110' fill='#5eead4'/><rect x='464' y='65' width='116' height='80' rx='6' fill='#182033' stroke='#5eead4' stroke-width='2'/><text x='522' y='100' fill='#e5e9f2' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Deserialization</text><text x='522' y='118' fill='#5eead4' font-family='sans-serif' font-size='11' text-anchor='middle'>System RCE</text><text x='300' y='185' fill='#e5e9f2' font-family='sans-serif' font-size='11' text-anchor='middle'>Up to 4 flaws chained (CVE-2026-160619, CVE-2026-160620)</text></svg></div>
+
+  <section class="block"><h2>&#128269; What happened</h2><p>PaperCut released emergency security updates (versions 26.0.8 and 25.0.15) for its PaperCut NG and MF print management software after a small number of targeted, AI-assisted zero-day attacks hit public-facing servers. Attackers chained up to four vulnerabilities in multi-step intrusions to achieve remote code execution. The updates address seven flaws in total, including two rated critical (CVSS 4.0 score 9.2). All previous versions of PaperCut NG and MF across Windows, Linux, and macOS are affected, while PaperCut Hive, Pocket, Mobility Print, and Print Deploy are unaffected. Customers running versions 24.x and earlier receive no fixes and must upgrade to a supported 25.x or 26.x release. PaperCut has not disclosed the attackers&#x27; identity or the exact number of targeted organizations.</p></section>
+  <section class="block"><h2>&#9881;&#65039; How it happened</h2><ul><li>Initial access targeted internet-facing PaperCut NG and MF servers, with attackers chaining up to four of seven disclosed flaws. - CVE-2026-160619 (CVSS 9.2) enables unauthenticated remote code execution via Java deserialization of untrusted data in MF device integrations when a crafted file is placed in a sensitive location. - CVE-2026-160620 (CVSS 9.2) allows privilege escalation via improper Unicode handling, where a registered username normalizes to an administrator&#x27;s name. - CVE-2026-150054 (CVSS 6.3) permits authorization bypass and unauthorized account creation via weak Release Station authentication tokens. - CVE-2026-160616 (CVSS 7.1) and CVE-2026-160617 (CVSS 7.1) allow unauthorized modification and exposure of sensitive configuration settings via API. - CVE-2026-160618 (CVSS 5.9) and CVE-2026-160621 (CVSS 7.5) enable arbitrary file writes via scan-to-folder and code execution via card number conversion scripts. - Post-exploitation indicators include rogue accounts, unexpected JAR files, unauthorized scan actions, configuration changes, and outbound connections.</li></ul></section>
+
+  <div class="diagram">
+    <h2>&#129504; Attack chain</h2>
+    <pre class="mermaid">flowchart TD
+A[&quot;Initial Access&quot;] --&gt; B[&quot;Execution&quot;] --&gt; C[&quot;Persistence&quot;] --&gt; D[&quot;Impact&quot;]</pre>
+  </div>
+
+  <section class="block"><h2>&#10067; Why it happened</h2><ul><li>Root causes include untrusted Java deserialization, improper Unicode username normalization, weak authentication token generation, and insufficient API and scan-destination restrictions. - Exposing PaperCut management interfaces directly to the internet allowed attackers to reach and chain these flaws. - Immediately upgrade to PaperCut 26.0.8 or 25.0.15; sites on 24.x or earlier must migrate to 26.0.8. - Block inbound internet access to PaperCut servers, including through reverse proxies, and restrict internal access to trusted users and devices. - Hunt for indicators of compromise such as rogue accounts, unexpected JAR files, and unauthorized scan actions; if compromised, wipe and rebuild the Application Server from a clean backup.</li></ul></section>
+
+  <section class="block sources">
+    <h2>&#128279; Verified sources</h2>
+    <p class="muted"><strong>Cross-source verification:</strong> Confirmed by PaperCut&#x27;s security advisory and corroborated by both BleepingComputer and The Hacker News.</p>
+    <ul><li><a href="https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/" target="_blank" rel="noopener noreferrer">PaperCut patches seven flaws exploited in zero-day attacks</a> <span class="muted">&mdash; BleepingComputer</span></li><li><a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" target="_blank" rel="noopener noreferrer">PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution</a> <span class="muted">&mdash; The Hacker News</span></li></ul>
+  </section>
+  <footer>AI-generated analysis. Verify details against the original sources above.</footer>
+</div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict',suppressErrorRendering:true,flowchart:{htmlLabels:true,curve:'basis'}});
+const el=document.querySelector('pre.mermaid');
+if(el){
+  const code=el.textContent;
+  try{ await mermaid.run({nodes:[el]}); }
+  catch(e){
+    console.error('Mermaid render failed',e);
+    el.removeAttribute('data-processed');
+    el.className='mermaid-failed';
+    el.textContent=code;
+  }
+}
+</script>
+</body>
+</html>
