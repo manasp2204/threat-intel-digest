@@ -907,5 +907,116 @@
       }
     ],
     "created_at": "2026-12-29T23:07:52+00:00"
+  },
+  {
+    "date": "2026-12-31",
+    "filename": "2026-12-31-cisa-adds-trellix-hx-console-papercut-and-vmware-vcenter-vul.html",
+    "headline": "CISA Adds Trellix HX Console, PaperCut, and VMware vCenter Vulnerabilities to KEV Catalog",
+    "severity": "Critical",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "CISA has added critical vulnerabilities affecting Trellix HX Console, PaperCut NG/MF, and VMware vCenter to its KEV catalog following confirmed active exploitation.",
+    "what_happened": "CISA added eight actively exploited vulnerabilities to its Known Exploited Vulnerabilities (KEV) catalog, focusing on enterprise management systems including Trellix HX Console, PaperCut NG/MF, and Broadcom VMware vCenter. Federal Civilian Executive Branch (FCEB) agencies are mandated to prioritize remediation under Binding Operational Directive (BOD) 26-04, requiring rapid patching for publicly exposed assets and mandatory forensic triage checking for prior compromise.",
+    "how_it_happened": "- Attackers target Trellix HX Console by chaining auth bypass (CVE-2026-107105, CVE-2026-107101) and SSRF in an unauthenticated PDF generation endpoint (CVE-2026-13403) to upload files and execute arbitrary commands (T1190).\n- Attackers exploit Broadcom VMware vCenter via an OS command injection flaw (CVE-2026-149566) in the sendmail workflow to execute commands with administrative network access (T1059).\n- PaperCut NG/MF products are targeted via weak authentication (CVE-2026-94182), access control flaws, external path control, and untrusted deserialization.",
+    "why_it_happened": "- Unpatched security flaws in high-privilege management consoles and print server software leave critical enterprise assets exposed to remote command execution.\n- Defensive takeaway: Rapidly apply vendor updates on publicly exposed management interfaces, implement network segmentation, and conduct mandatory forensic triage to identify compromise prior to patch application.",
+    "mermaid_flowchart": "flowchart TD\n  A[\"Remote Attacker Accesses Target Network\"]\n  B[\"Exploit Trellix Auth Bypass CVE 2026 107105\"]\n  C[\"Trigger SSRF Endpoint CVE 2026 13403\"]\n  D[\"Upload Arbitrary Files to Security Directory\"]\n  E[\"Exploit VMware vCenter Sendmail CVE 2026 149566\"]\n  F[\"Execute Arbitrary OS Commands on Asset\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"100%\" height=\"100%\" fill=\"#121826\"/><rect x=\"30\" y=\"80\" width=\"120\" height=\"60\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"90\" y=\"115\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\">Threat Actor</text><path d=\"M150 110 L210 110\" stroke=\"#f97316\" stroke-width=\"2\" stroke-dasharray=\"4\"/><polygon points=\"210,105 220,110 210,115\" fill=\"#f97316\"/><rect x=\"220\" y=\"80\" width=\"150\" height=\"60\" rx=\"6\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"295\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\">Trellix HX Console</text><text x=\"295\" y=\"125\" fill=\"#5eead4\" font-size=\"10\" text-anchor=\"middle\">Auth Bypass / SSRF</text><path d=\"M370 110 L430 110\" stroke=\"#f97316\" stroke-width=\"2\"/><polygon points=\"430,105 440,110 430,115\" fill=\"#f97316\"/><rect x=\"440\" y=\"80\" width=\"130\" height=\"60\" rx=\"6\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"505\" y=\"105\" fill=\"#e5e9f2\" font-size=\"12\" text-anchor=\"middle\">vCenter / PaperCut</text><text x=\"505\" y=\"125\" fill=\"#ef4444\" font-size=\"10\" text-anchor=\"middle\">Command Execution</text></svg>",
+    "verification_note": "Verified active exploitation confirmed by authoritative CISA Advisories and CISA KEV catalog entries.",
+    "sources": [
+      {
+        "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+        "source": "CISA Advisories"
+      },
+      {
+        "title": "CVE-2026-107105: Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability (Trellix Trellix HX Console)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-149566: Broadcom VMware vCenter OS Command Injection Vulnerability (Broadcom VMware vCenter)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-13403: Trellix HX Console Server-Side Request Forgery Vulnerability (Trellix Trellix HX Console)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-107101: Trellix HX Console Authentication Bypass by Spoofing Vulnerability (Trellix Trellix HX Console)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-94182: PaperCut NG/MF Weak Authentication Vulnerability (PaperCut PaperCut NG/MF)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-160616: PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability (PaperCut PaperCut NG/MF)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-160618: PaperCut MF External Control of File Name or Path Vulnerability (PaperCut NG/MF)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+        "source": "CISA KEV"
+      },
+      {
+        "title": "CVE-2026-160619: PaperCut MF Deserialization of Untrusted Data Vulnerability (PaperCut MF)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+        "source": "CISA KEV"
+      }
+    ],
+    "created_at": "2026-12-30T23:40:02+00:00"
+  },
+  {
+    "date": "2026-12-31",
+    "filename": "2026-12-31-apache-software-foundation-breached-via-public-syncope-demo.html",
+    "headline": "Apache Software Foundation Breached via Public Syncope Demo and CVE-2026-149407",
+    "severity": "High",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "Attackers exploited a public Apache Syncope demo handing out admin credentials and CVE-2026-149407 to execute commands and access ASF internal systems, backups, and credentials.",
+    "what_happened": "On December 8, 2026, the Apache Software Foundation (ASF) identified unauthorized access to parts of its internal infrastructure. The ASF is a US-based non-profit organization that provides financial and legal backing for hundreds of open-source software projects. An investigation traced the intrusion to a publicly accessible online demo of Apache Syncope, an open-source Identity and Access Management (IAM) system maintained by the ASF. The threat actors leveraged the demo to access internal systems, backups, and credentials stored there. In response, the ASF took the demo instance offline, closed the access paths, replaced potentially exposed credentials, and notified affected projects and individuals. The ASF stated it has not found evidence that any project source code or releases were exposed, and it has not disclosed whether data was copied or who was behind the intrusion.",
+    "how_it_happened": "- Initial Access: Attackers accessed a publicly exposed Apache Syncope demo instance that provided visitors with administrator credentials for testing. - Execution: Using those administrator privileges, the attackers exploited CVE-2026-149407 (CVSS 7.2), a flaw in the ConnId CMD connector bundle included by default in affected Syncope versions. - Command Execution: Administrators with entitlements to create or update connectors can abuse the vulnerable bundle to execute arbitrary commands with the privileges of the Syncope Core process. - Lateral Access: From the compromised Syncope Core environment, the intruders gained access to internal ASF systems, backups, and stored credentials. - Remediation: The Syncope team released versions 4.1.5 and 4.2.0 on December 18, removing the vulnerable bundle.",
+    "why_it_happened": "- Exposed Admin Demo: Hosting a publicly accessible demo that handed out administrator credentials eliminated the authentication barrier required to exploit the flaw. - Dangerous Default Bundle: The ConnId CMD connector bundle was included by default, allowing authenticated administrators to run arbitrary server commands. - Defensive Takeaway: Never expose demo or test instances with administrative privileges to internal networks or sensitive infrastructure. - Defensive Takeaway: Upgrade Apache Syncope to version 4.1.5 or 4.2.0, manually verify that the ConnId CMD connector JAR is removed from the bundles directory, and restart all Core instances. - Defensive Takeaway: Rotate all credentials stored on affected systems and backups immediately after suspected exposure.",
+    "mermaid_flowchart": "flowchart TD\nA[\"Initial Access\"] --> B[\"Execution\"] --> C[\"Persistence\"] --> D[\"Impact\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><rect x=\"20\" y=\"70\" width=\"115\" height=\"70\" rx=\"8\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"77\" y=\"100\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">Public Syncope</text><text x=\"77\" y=\"118\" fill=\"#5eead4\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\">Demo + Admin</text><line x1=\"135\" y1=\"105\" x2=\"175\" y2=\"105\" stroke=\"#f97316\" stroke-width=\"2\"/><polygon points=\"175,100 185,105 175,110\" fill=\"#f97316\"/><rect x=\"185\" y=\"70\" width=\"130\" height=\"70\" rx=\"8\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"250\" y=\"100\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">CVE-2026-149407</text><text x=\"250\" y=\"118\" fill=\"#f97316\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\">ConnId CMD RCE</text><line x1=\"315\" y1=\"105\" x2=\"355\" y2=\"105\" stroke=\"#ef4444\" stroke-width=\"2\"/><polygon points=\"355,100 365,105 355,110\" fill=\"#ef4444\"/><rect x=\"365\" y=\"70\" width=\"115\" height=\"70\" rx=\"8\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"422\" y=\"100\" fill=\"#e5e9f2\" font-size=\"12\" font-family=\"sans-serif\" text-anchor=\"middle\">Internal Systems</text><text x=\"422\" y=\"118\" fill=\"#ef4444\" font-size=\"11\" font-family=\"sans-serif\" text-anchor=\"middle\">Backups + Creds</text><text x=\"300\" y=\"30\" fill=\"#e5e9f2\" font-size=\"14\" font-weight=\"bold\" font-family=\"sans-serif\" text-anchor=\"middle\">ASF Breach via Syncope Demo Kill Chain</text></svg>",
+    "verification_note": "Verified breach corroborated by two independent sources (BleepingComputer and The Hacker News) citing an official Apache Software Foundation disclosure.",
+    "sources": [
+      {
+        "title": "Apache Software Foundation discloses breach, resets credentials",
+        "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+        "source": "BleepingComputer"
+      },
+      {
+        "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+        "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+        "source": "The Hacker News"
+      }
+    ],
+    "created_at": "2026-12-30T23:44:30+00:00"
+  },
+  {
+    "date": "2026-12-31",
+    "filename": "2026-12-31-coinbase-loses-87-5m-in-christmas-day-solana-deposit-bug-exp.html",
+    "headline": "Coinbase Loses $87.5M in Christmas Day Solana Deposit Bug Exploit",
+    "severity": "Critical",
+    "category": "Vulnerability Exploitation",
+    "one_line_summary": "Attackers exploited a Solana deposit-processing flaw at Coinbase on Christmas Day, stealing $87.5 million in corporate funds without affecting customer assets.",
+    "what_happened": "On Christmas Day, threat actors exploited a software flaw in Coinbase's Solana deposit processing system, stealing an estimated $87.5 million in corporate funds. The attackers tricked the platform into crediting hundreds of fake deposits across 54 accounts. Coinbase confirmed that no customer funds were impacted, as customer assets are held 1:1, and there was no unauthorized access to internal systems. The company's balance monitoring flagged the anomaly within 8 minutes, and engineers halted fraudulent credits within 34 minutes. Coinbase blocked $16.2 million in fake deposits and reversed another $11 million before withdrawal. The exchange has reported the incident to law enforcement and is working with authorities to trace and recover the stolen funds.",
+    "how_it_happened": "- Attackers leveraged a technique tested on the Solana network since at least May 2025. - In a single on-chain transaction, the threat actors closed an empty token account owned by Coinbase. - Within the same transaction, they reopened the exact same account address under their own wallet and sent tokens to it. - Coinbase's deposit-processing software checked the address balance and matched it by account address, but failed to verify that account ownership had not changed at the end of the transaction. - Because the software treated these transactions as valid deposits, Coinbase credited hundreds of fake deposits across 54 accounts while the attackers retained control of the tokens.",
+    "why_it_happened": "- Root cause: A logic flaw in Coinbase's Solana deposit-processing software caused it to match token balances solely by account address, failing to account for the edge case where account ownership changes within a single on-chain transaction. - Defensive takeaway: Financial platforms must validate both account balance and final account ownership state at the conclusion of atomic blockchain transactions before crediting user accounts. - Defensive takeaway: Maintain real-time balance monitoring and automated circuit breakers to immediately pause deposit processing when discrepancies are detected, limiting exposure before funds can be withdrawn.",
+    "mermaid_flowchart": "flowchart TD\nA[\"Initial Access\"] --> B[\"Execution\"] --> C[\"Persistence\"] --> D[\"Impact\"]",
+    "svg_illustration": "<svg viewBox=\"0 0 600 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"220\" fill=\"#121826\"/><text x=\"300\" y=\"28\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\">Solana Deposit Ownership-Bypass Mechanism</text><rect x=\"20\" y=\"65\" width=\"120\" height=\"75\" rx=\"6\" fill=\"#182033\" stroke=\"#f97316\" stroke-width=\"2\"/><text x=\"80\" y=\"98\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">1. Close Empty</text><text x=\"80\" y=\"114\" fill=\"#f97316\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">Coinbase Account</text><line x1=\"140\" y1=\"102\" x2=\"165\" y2=\"102\" stroke=\"#5eead4\" stroke-width=\"2\"/><polygon points=\"165,97 175,102 165,107\" fill=\"#5eead4\"/><rect x=\"175\" y=\"65\" width=\"120\" height=\"75\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"235\" y=\"98\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">2. Reopen Same</text><text x=\"235\" y=\"114\" fill=\"#ef4444\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">Address as Attacker</text><line x1=\"295\" y1=\"102\" x2=\"320\" y2=\"102\" stroke=\"#5eead4\" stroke-width=\"2\"/><polygon points=\"320,97 330,102 320,107\" fill=\"#5eead4\"/><rect x=\"330\" y=\"65\" width=\"120\" height=\"75\" rx=\"6\" fill=\"#182033\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"390\" y=\"98\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">3. Balance Checked</text><text x=\"390\" y=\"114\" fill=\"#ef4444\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">Owner Unverified</text><line x1=\"450\" y1=\"102\" x2=\"475\" y2=\"102\" stroke=\"#5eead4\" stroke-width=\"2\"/><polygon points=\"475,97 485,102 475,107\" fill=\"#5eead4\"/><rect x=\"485\" y=\"65\" width=\"95\" height=\"75\" rx=\"6\" fill=\"#182033\" stroke=\"#5eead4\" stroke-width=\"2\"/><text x=\"532\" y=\"98\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">4. Fake Credit</text><text x=\"532\" y=\"114\" fill=\"#5eead4\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">$87.5M Loss</text><text x=\"300\" y=\"185\" fill=\"#e5e9f2\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\">Single on-chain transaction bypassed ownership check across 54 accounts</text></svg>",
+    "verification_note": "Verified cyberattack confirmed by a victim statement from Coinbase reported by BleepingComputer.",
+    "sources": [
+      {
+        "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+        "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+        "source": "BleepingComputer"
+      }
+    ],
+    "created_at": "2026-12-30T23:46:46+00:00"
   }
 ]
