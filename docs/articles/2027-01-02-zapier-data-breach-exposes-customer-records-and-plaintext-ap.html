@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zapier Data Breach Exposes Customer Records and Plaintext API Keys via Compromised Looker Access | Threat Intel Digest</title>
+<meta name="description" content="An unauthorized third party compromised a Zapier employee account to query Looker analytics, exposing customer metadata and hardcoded API credentials.">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--border:#232d45;--text:#e5e9f2;--muted:#93a0ba;--accent:#5eead4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.site-header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b0f17}
+.badge.Critical{background:#ef4444}
+.badge.High{background:#f97316}
+.badge.Medium{background:#eab308}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--border);color:var(--muted);background:var(--panel2)}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center}
+
+.back{display:inline-block;margin-bottom:16px;font-size:14px}
+h1.title{font-size:1.9rem;line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lede{font-size:1.1rem;color:var(--muted);margin:6px 0 20px}
+.figure{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:10px;margin:18px 0}
+.figure svg{display:block;width:100%;height:auto}
+section.block{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 20px 14px;margin:16px 0}
+section.block h2{font-size:1.15rem;margin:14px 0 6px}
+section.block p{margin:.5em 0}
+section.block ul{margin:.5em 0;padding-left:22px}
+.diagram{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0;overflow-x:auto}
+.diagram h2{font-size:1.15rem;margin:0 0 10px}
+pre.mermaid{margin:0;text-align:center;background:transparent;color:var(--text)}
+pre.mermaid-failed{text-align:left;white-space:pre-wrap;font-size:13px;color:var(--muted)}
+.sources li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Back to archive</a>
+  <div class="meta">
+    <span class="badge High">High</span>
+    <span class="tag">Data Breach</span>
+    <span class="muted">2027-01-02</span>
+  </div>
+  <h1 class="title">Zapier Data Breach Exposes Customer Records and Plaintext API Keys via Compromised Looker Access</h1>
+  <p class="lede">An unauthorized third party compromised a Zapier employee account to query Looker analytics, exposing customer metadata and hardcoded API credentials.</p>
+
+  <div class="figure" role="img" aria-label="Visual memory anchor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220"><rect width="600" height="220" fill="#121826" rx="8"/><rect x="30" y="75" width="130" height="70" rx="6" fill="#182033" stroke="#f97316" stroke-width="2"/><text x="95" y="107" fill="#e5e9f2" font-size="12" font-family="sans-serif" text-anchor="middle">Compromised</text><text x="95" y="123" fill="#e5e9f2" font-size="12" font-family="sans-serif" text-anchor="middle">Employee Account</text><path d="M 160 110 L 215 110" stroke="#f97316" stroke-width="2" fill="none"/><rect x="220" y="75" width="130" height="70" rx="6" fill="#182033" stroke="#ef4444" stroke-width="2"/><text x="285" y="107" fill="#e5e9f2" font-size="12" font-family="sans-serif" text-anchor="middle">Looker Analytics</text><text x="285" y="123" fill="#ef4444" font-size="11" font-family="sans-serif" text-anchor="middle">Unauthorized Queries</text><path d="M 350 110 L 405 110" stroke="#ef4444" stroke-width="2" fill="none"/><rect x="410" y="35" width="160" height="65" rx="6" fill="#182033" stroke="#5eead4" stroke-width="2"/><text x="490" y="62" fill="#5eead4" font-size="12" font-family="sans-serif" text-anchor="middle">Customer PII and Hashes</text><text x="490" y="78" fill="#e5e9f2" font-size="10" font-family="sans-serif" text-anchor="middle">Names, Emails, Tickets</text><rect x="410" y="120" width="160" height="65" rx="6" fill="#182033" stroke="#ef4444" stroke-width="2"/><text x="490" y="147" fill="#ef4444" font-size="12" font-family="sans-serif" text-anchor="middle">Zap Config Data</text><text x="490" y="163" fill="#e5e9f2" font-size="10" font-family="sans-serif" text-anchor="middle">Hardcoded Plaintext Keys</text></svg></div>
+
+  <section class="block"><h2>&#128269; What happened</h2><p>Automation provider Zapier disclosed a security incident where an unauthorized third party accessed Looker, the platform&#x27;s analytics tool, between March 30 and July 27, 2026. The attacker used a Zapier employee&#x27;s account and leveraged existing analytics permissions to query customer records, configuration data, hashed passwords, and support ticket content. While Zapier&#x27;s encrypted credential vault and customer account log-ins were not compromised, API keys, bearer tokens, and passwords entered directly into Zap configuration steps (such as Webhooks or Code steps) were potentially exposed to unauthorized data extraction.</p></section>
+  <section class="block"><h2>&#9881;&#65039; How it happened</h2><p>The attack began when an unauthorized actor compromised a Zapier team member&#x27;s corporate account (T1078). Using this access, the adversary logged into Looker, Zapier&#x27;s business analytics tool. Operating with the account&#x27;s existing analytics permissions, the threat actor executed unauthorized queries to extract internal records (T1530). The extracted data encompassed customer names, email addresses, hashed passwords, and support ticket content, along with Zap workflow configuration metadata. Where users had directly entered hardcoded credentials—such as API keys, authorization headers, or bearer tokens—into workflow steps rather than using Zapier&#x27;s encrypted credential manager, those secrets were exposed in the queried configuration data.</p></section>
+
+  <div class="diagram">
+    <h2>&#129504; Attack chain</h2>
+    <pre class="mermaid">flowchart TD
+    A[&quot;Initial Access: Account Compromise&quot;] --&gt; B[&quot;Unauthorized Access to Looker&quot;]
+    B --&gt; C[&quot;Execute Queries on Analytics Data&quot;]
+    C --&gt; D[&quot;Extract Customer Records and Hashes&quot;]
+    D --&gt; E[&quot;Expose Hardcoded API Keys in Zap Configs&quot;]
+    E --&gt; F[&quot;Remediation: SSO MFA Enforced and Credential Cleanup&quot;]</pre>
+  </div>
+
+  <section class="block"><h2>&#10067; Why it happened</h2><p>The breach occurred due to a compromised employee account granting unauthorized access to the Looker analytics platform, compounded by customer practices of hardcoding plaintext credentials into Zap configuration steps instead of storing them securely in Zapier&#x27;s encrypted vault.</p>
+<ul><li>Enforce centralized single sign-on (SSO) combined with strict multi-factor authentication (MFA) across all employee toolsets and analytics platforms.</li><li>Restrict and audit data warehouse query privileges using strict least-privilege policies.</li><li>Implement secret scanning mechanisms to prevent users from storing sensitive API keys or passwords directly within unencrypted application workflow steps.</li></ul></section>
+
+  <section class="block sources">
+    <h2>&#128279; Verified sources</h2>
+    <p class="muted"><strong>Cross-source verification:</strong> Verified via an authoritative vendor disclosure from Zapier, reported by The Hacker News, confirming an unauthorized third party accessed Looker to query customer records and configuration data.</p>
+    <ul><li><a href="https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html" target="_blank" rel="noopener noreferrer">Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens</a> <span class="muted">&mdash; The Hacker News</span></li></ul>
+  </section>
+  <footer>AI-generated analysis. Verify details against the original sources above.</footer>
+</div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict',suppressErrorRendering:true,flowchart:{htmlLabels:true,curve:'basis'}});
+const el=document.querySelector('pre.mermaid');
+if(el){
+  const code=el.textContent;
+  try{ await mermaid.run({nodes:[el]}); }
+  catch(e){
+    console.error('Mermaid render failed',e);
+    el.removeAttribute('data-processed');
+    el.className='mermaid-failed';
+    el.textContent=code;
+  }
+}
+</script>
+</body>
+</html>
